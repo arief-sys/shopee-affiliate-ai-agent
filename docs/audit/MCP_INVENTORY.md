@@ -25,7 +25,7 @@ Reported directly by `list_plugin_accounts`:
 
 | MCP Server | Plugin | State | Action Required |
 |---|---|---|---|
-| `graphify_graphify` | `graphify` | **Signed in (verified)**; `needs_github` | Workspace `arief-s-workspace-d4dc0a` (Free, owner, active) verified via `list_workspaces`; `repositories: []`. Push `W:\shopee` to GitHub and enable it at `https://app.graphify.com/arief-s-workspace-d4dc0a/repositories` to index. |
+| `graphify_graphify` | `graphify` | **Installed and verified (indexed)** | Workspace `arief-s-workspace-d4dc0a` (Free, owner). Repo `arief-sys/shopee-affiliate-ai-agent` (`a59c205a-bbc2-4def-b39e-9a89ff333730`) ter-index pada commit `af27f9b`: `288` nodes, `769` edges, `15` communities (`ready: true`). |
 | `kling-ai_kling-ai` | `kling-ai` | No longer reported waiting on sign-in (unprobed) | Run `who_am_i` / `query_membership_and_credits` before Phase 6 generation; paid credits required. |
 
 ---

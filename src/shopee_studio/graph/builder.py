@@ -240,7 +240,7 @@ def build_knowledge_graph(repo_root: Path | None = None) -> Dict[str, Any]:
         "",
         f"> **Generated:** {graph_payload['generated_at']}  ",
         f"> **Generator:** `{graph_payload['generator']}`  ",
-        "> **Note:** Antigravity `graphify_graphify` MCP is signed in (`arief-s-workspace-d4dc0a`), but GitHub is not yet connected (`state: needs_github`, `repositories: []`). This report is generated deterministically from local Python AST and registry schemas until the repo is pushed to GitHub and indexed.",
+        "> **Note:** Antigravity `graphify_graphify` MCP is signed in and indexed for `arief-sys/shopee-affiliate-ai-agent` (commit `af27f9b`: `288` nodes, `769` edges, `15` communities). This report is also generated deterministically from local Python AST and registry schemas for immediate uncommitted change inspection.",
         "",
         "## Summary Metrics",
         "",

@@ -1,0 +1,24 @@
+{
+  "project_slug": "sample-tumbler-500ml",
+  "product_title": "Tumbler Stainless Vacuum Insulated 500ml",
+  "shopee_url": "https://shopee.co.id/example-tumbler-500ml",
+  "description": "Tumbler minum berkapasitas 500ml dengan dinding ganda stainless steel 304 dan tutup ulir silikon. Cocok dibawa ke kantor, kampus, maupun perjalanan harian.",
+  "specifications": {
+    "Kapasitas": "500 ml",
+    "Material Dalam": "Stainless steel 304",
+    "Tipe Tutup": "Tutup ulir dengan ring silikon",
+    "Dimensi": "Tinggi 21 cm, diameter 7 cm"
+  },
+  "price_display": "Rp89.000",
+  "offers": [],
+  "photo_paths": [],
+  "footage_paths": [],
+  "reference_video_paths": [],
+  "creative_direction": "Gaya natural, jujur, tanpa klaim berlebihan.",
+  "language": "id",
+  "target_platforms": [
+    "shopee_video",
+    "tiktok",
+    "instagram_reels"
+  ]
+}

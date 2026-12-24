@@ -5,12 +5,18 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from pathlib import Path
 from typing import List, Optional
 
 from shopee_studio.agents.registry import AgentRegistry
 from shopee_studio.audit.inspector import inspect_environment
 from shopee_studio.graph.builder import build_knowledge_graph
+from shopee_studio.models.common import ApprovalStatus
+from shopee_studio.models.product import ProductInput
+from shopee_studio.models.workflow import WorkflowStage
+from shopee_studio.pipeline.phase2 import Phase2Pipeline
 from shopee_studio.routing.router import ModelRouter
+from shopee_studio.skills.marketing import MarketingSkillsLoader
 from shopee_studio.workflow.engine import ProductionWorkflowEngine
 
 
@@ -40,10 +46,58 @@ def _cmd_route(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_skills(_args: argparse.Namespace) -> int:
+    loader = MarketingSkillsLoader()
+    skills = loader.list_skills()
+    payload = {
+        "source_repo": "coreyhaines31/marketingskills",
+        "license": "MIT",
+        "license_present": loader.license_present(),
+        "count": len(skills),
+        "skills": [s.skill_id for s in skills],
+    }
+    print(json.dumps(payload, indent=2))
+    return 0
+
+
 def _cmd_init_project(args: argparse.Namespace) -> int:
     engine = ProductionWorkflowEngine()
     state = engine.init_project(args.slug, product_title=args.title, shopee_url=args.url)
     print(state.model_dump_json(indent=2))
+    return 0
+
+
+def _cmd_run_phase2(args: argparse.Namespace) -> int:
+    if args.input_json:
+        raw = Path(args.input_json).read_text(encoding="utf-8")
+        product = ProductInput.model_validate_json(raw)
+        product = product.model_copy(update={"project_slug": args.slug})
+    else:
+        product = ProductInput(project_slug=args.slug, product_title=args.title or args.slug)
+
+    projects_root = Path(args.projects_root) if args.projects_root else None
+    pipeline = Phase2Pipeline(projects_root=projects_root)
+    result = pipeline.run(
+        product,
+        selected_angle_id=args.angle,
+        requested_mode=args.mode,
+        force=args.force,
+    )
+    print(result.model_dump_json(indent=2))
+    return 0
+
+
+def _cmd_approve(args: argparse.Namespace) -> int:
+    projects_root = Path(args.projects_root) if args.projects_root else None
+    pipeline = Phase2Pipeline(projects_root=projects_root)
+    record = pipeline.decide_approval(
+        args.slug,
+        WorkflowStage(args.stage),
+        ApprovalStatus(args.decision),
+        reviewer=args.reviewer,
+        comment=args.comment,
+    )
+    print(record.model_dump_json(indent=2))
     return 0
 
 
@@ -57,7 +111,7 @@ def _cmd_status(args: argparse.Namespace) -> int:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="shopee-studio",
-        description="Shopee Affiliate AI Studio — Phase 1 CLI",
+        description="Shopee Affiliate AI Studio — CLI",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -70,6 +124,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_agents = sub.add_parser("agents", help="List all 12 registered agent contracts")
     p_agents.set_defaults(func=_cmd_agents)
 
+    p_skills = sub.add_parser("skills", help="List verified vendored marketingskills (MIT)")
+    p_skills.set_defaults(func=_cmd_skills)
+
     p_route = sub.add_parser("route", help="Resolve model routing for a task profile")
     p_route.add_argument("task_profile", help="Task profile name from config/models.json")
     p_route.add_argument("--preferred", default=None, help="Optional candidate model name")
@@ -80,6 +137,33 @@ def build_parser() -> argparse.ArgumentParser:
     p_init.add_argument("--title", required=True, help="Product title")
     p_init.add_argument("--url", default=None, help="Shopee affiliate product URL")
     p_init.set_defaults(func=_cmd_init_project)
+
+    p_p2 = sub.add_parser("run-phase2", help="Run Phase 2 pipeline up to SCRIPT_APPROVAL")
+    p_p2.add_argument("slug", help="Project slug")
+    p_p2.add_argument("--input-json", default=None, help="Path to ProductInput JSON file")
+    p_p2.add_argument("--title", default=None, help="Product title if --input-json omitted")
+    p_p2.add_argument("--angle", default=None, help="Optional selected_angle_id")
+    p_p2.add_argument("--mode", default="auto", choices=["auto", "offline", "gemini"])
+    p_p2.add_argument("--force", action="store_true", help="Re-run completed Phase 2 stages")
+    p_p2.add_argument("--projects-root", default=None, help="Override projects root directory")
+    p_p2.set_defaults(func=_cmd_run_phase2)
+
+    p_app = sub.add_parser("approve", help="Record a human approval gate decision")
+    p_app.add_argument("slug", help="Project slug")
+    p_app.add_argument(
+        "--stage",
+        required=True,
+        choices=["SCRIPT_APPROVAL", "STORYBOARD_APPROVAL", "FINAL_APPROVAL"],
+    )
+    p_app.add_argument(
+        "--decision",
+        required=True,
+        choices=["approved", "rejected", "revision_requested"],
+    )
+    p_app.add_argument("--reviewer", default="human_operator")
+    p_app.add_argument("--comment", default="")
+    p_app.add_argument("--projects-root", default=None, help="Override projects root directory")
+    p_app.set_defaults(func=_cmd_approve)
 
     p_status = sub.add_parser("status", help="Show workflow status for an existing project")
     p_status.add_argument("slug", help="Project slug")

@@ -5,10 +5,10 @@ Maps each of the 12 Shopee Affiliate AI Studio agents to **currently installed**
 | Agent | Installed Skills Ready | Planned External Skills |
 |---|---|---|
 | `master_orchestrator` | `antigravity-guide`, `writing-plans`, `executing-plans`, `verification-before-completion`, `dispatching-parallel-agents`, `run-workflow` | — |
-| `product_intelligence` | `gemini-api-dev`, `gemini-api-cli` | `marketingskills` (`product-marketing`) |
-| `marketing_research` | `gemini-api-dev`, `brainstorming` | `coreyhaines31/marketingskills` (`product-marketing`, `cro`, `analytics`, `ab-testing`) |
-| `creative_director` | `canva-agent-guide`, `canva-design-feedback`, `figma-use-motion` | `marketingskills`, `iart-ai/motion-skills` |
-| `scriptwriter` | `gemini-api-dev` | `coreyhaines31/marketingskills` (`copywriting`, `launch`) |
+| `product_intelligence` | `gemini-api-dev`, `gemini-api-cli`, `marketingskills` (`product-marketing`, `customer-research`) | — |
+| `marketing_research` | `gemini-api-dev`, `brainstorming`, `marketingskills` (`product-marketing`, `customer-research`, `marketing-psychology`, `marketing-plan`, `competitor-profiling`, `offers`, `pricing`, `cro`, `ab-testing`, `analytics`) | — |
+| `creative_director` | `canva-agent-guide`, `canva-design-feedback`, `figma-use-motion`, `marketingskills` (`ad-creative`, `content-strategy`, `video`, `social`, `marketing-psychology`) | `iart-ai/motion-skills` |
+| `scriptwriter` | `gemini-api-dev`, `marketingskills` (`copywriting`, `copy-editing`, `ad-creative`, `video`, `offers`, `launch`) | — |
 | `voice_production` | `gemini-api-dev`, `gemini-api-cli`, `elevenlabs` | — |
 | `footage_intelligence` | `gemini-api-dev`, `gemini-omni-flash-api` | `kajisho5/ffmpeg-skill` |
 | `visual_production` | `gemini-omni-flash-api`, `kling-ai`, `kling-ai-generate-image`, `kling-ai-generate-video`, `canva-product-ad` | `iart-ai/motion-skills` |

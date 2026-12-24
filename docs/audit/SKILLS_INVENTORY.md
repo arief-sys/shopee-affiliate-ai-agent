@@ -18,7 +18,7 @@
 | `gdrive` | 1 | `gdrive` | — | Installed and verified (connected: `arief.study@gmail.com`) |
 | `gemini-api` | 6 | `gemini-api-cli`, `gemini-api-dev`, `gemini-embeddings-rag`, `gemini-live-api-dev`, `gemini-omni-flash-api`, `genie-4-live-world` | — | Installed and verified (docs MCP active; live API key not set) |
 | `google-antigravity-sdk` | 1 | `google-antigravity-sdk` | — | Installed but not verified |
-| `graphify` | 0 | *(none)* | `graphify.md` | Installed and verified (OAuth signed in; workspace `arief-s-workspace-d4dc0a` active; `needs_github` for cloud indexing) |
+| `graphify` | 0 | *(none)* | `graphify.md` | Installed and verified (`arief-sys/shopee-affiliate-ai-agent` ter-index: `288` nodes, `769` edges, `15` communities) |
 | `kling-ai` | 3 | `kling-ai`, `kling-ai-generate-image`, `kling-ai-generate-video` | — | Installed but not verified (live `who_am_i` not yet probed; paid credits required) |
 | `superpowers` | 15 | `brainstorming`, `diagnosing-superpowers`, `dispatching-parallel-agents`, `executing-plans`, `finishing-a-development-branch`, `receiving-code-review`, `requesting-code-review`, `subagent-driven-development`, `systematic-debugging`, `test-driven-development`, `using-git-worktrees`, `using-superpowers`, `verification-before-completion`, `writing-plans`, `writing-skills` | — | Installed and verified |
 
@@ -44,7 +44,7 @@ All builtin skills are part of the Antigravity runtime (**Installed and verified
 
 | Repository | License | Description | Planned Integration | Status |
 |---|---|---|---|---|
-| `coreyhaines31/marketingskills` | MIT | 53 agent marketing skills (`product-marketing`, `copywriting`, `cro`, `seo-audit`, `ab-testing`, `analytics`, `launch`, `pricing`, etc.) | Phase 2 — Marketing Research & Scriptwriter agents | Available but not installed |
+| `coreyhaines31/marketingskills` | MIT | 53 agent marketing skills (`product-marketing`, `customer-research`, `copywriting`, `copy-editing`, `ad-creative`, `marketing-psychology`, `cro`, `ab-testing`, `analytics`, `offers`, `pricing`, `social`, `video`, `launch`, dll.) | Phase 2 — Vendored di `third_party/marketingskills/skills/` (`.git` nested dihapus, `LICENSE` MIT dipertahankan) | **Installed and verified** |
 | `kajisho5/ffmpeg-skill` | MIT | Local FFmpeg tool contract (Python 3.9+ stdlib + FFmpeg 6.1+) for cutting, captioning, reframing, loudness normalization | Phase 4 / 5 — Footage Intelligence & Video Editor | Available but not installed |
 | `iart-ai/motion-skills` | MIT | Kinetic typography, explainer, data-viz, and motion design skill packs (`npx skills add iart-ai/motion-skills`) | Phase 5 — Video Editor & Caption Agent | Available but not installed |
 | `nexu-io/openmotion` (`openmotion` skill) | Apache-2.0 | Editable motion project & template skill (`npx skills add nexu-io/openmotion --skill openmotion`) | Phase 5 — Video Editor Agent | Available but not installed |

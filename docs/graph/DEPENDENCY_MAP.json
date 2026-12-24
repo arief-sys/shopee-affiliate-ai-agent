@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-24T14:27:57.467926+00:00",
+  "generated_at": "2026-12-24T14:47:32.307822+00:00",
   "generator": "shopee_studio.graph.builder (local AST companion to Graphify)",
   "summary": {
-    "python_modules": 27,
-    "extracted_import_edges": 47,
+    "python_modules": 37,
+    "extracted_import_edges": 89,
     "agents": 12,
     "providers": 14,
     "workflow_stages": 16,
@@ -19,12 +19,18 @@
       "shopee_studio.__main__",
       "shopee_studio.agents",
       "shopee_studio.agents.base",
+      "shopee_studio.agents.creative_director",
+      "shopee_studio.agents.marketing_research",
+      "shopee_studio.agents.product_intelligence",
       "shopee_studio.agents.registry",
+      "shopee_studio.agents.scriptwriter",
       "shopee_studio.audit",
       "shopee_studio.audit.inspector",
       "shopee_studio.cli",
       "shopee_studio.graph",
       "shopee_studio.graph.builder",
+      "shopee_studio.llm",
+      "shopee_studio.llm.client",
       "shopee_studio.models",
       "shopee_studio.models.audio",
       "shopee_studio.models.common",
@@ -33,6 +39,8 @@
       "shopee_studio.models.production",
       "shopee_studio.models.script",
       "shopee_studio.models.workflow",
+      "shopee_studio.pipeline",
+      "shopee_studio.pipeline.phase2",
       "shopee_studio.providers",
       "shopee_studio.providers.base",
       "shopee_studio.providers.media",
@@ -40,6 +48,8 @@
       "shopee_studio.providers.voice",
       "shopee_studio.routing",
       "shopee_studio.routing.router",
+      "shopee_studio.skills",
+      "shopee_studio.skills.marketing",
       "shopee_studio.workflow",
       "shopee_studio.workflow.engine"
     ],
@@ -331,13 +341,115 @@
       },
       {
         "source": "shopee_studio.agents",
+        "target": "shopee_studio.agents.creative_director",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.agents",
+        "target": "shopee_studio.agents.marketing_research",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.agents",
+        "target": "shopee_studio.agents.product_intelligence",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.agents",
         "target": "shopee_studio.agents.registry",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.agents",
+        "target": "shopee_studio.agents.scriptwriter",
         "relation": "imports",
         "provenance": "EXTRACTED"
       },
       {
         "source": "shopee_studio.agents.base",
         "target": "shopee_studio.models.workflow",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.agents.creative_director",
+        "target": "shopee_studio.agents.base",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.agents.creative_director",
+        "target": "shopee_studio.agents.registry",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.agents.creative_director",
+        "target": "shopee_studio.llm.client",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.agents.creative_director",
+        "target": "shopee_studio.models.product",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.agents.marketing_research",
+        "target": "shopee_studio.agents.base",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.agents.marketing_research",
+        "target": "shopee_studio.agents.registry",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.agents.marketing_research",
+        "target": "shopee_studio.llm.client",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.agents.marketing_research",
+        "target": "shopee_studio.models.product",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.agents.marketing_research",
+        "target": "shopee_studio.skills.marketing",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.agents.product_intelligence",
+        "target": "shopee_studio.agents.base",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.agents.product_intelligence",
+        "target": "shopee_studio.agents.registry",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.agents.product_intelligence",
+        "target": "shopee_studio.llm.client",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.agents.product_intelligence",
+        "target": "shopee_studio.models.product",
         "relation": "imports",
         "provenance": "EXTRACTED"
       },
@@ -350,6 +462,36 @@
       {
         "source": "shopee_studio.agents.registry",
         "target": "shopee_studio.models.workflow",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.agents.scriptwriter",
+        "target": "shopee_studio.agents.base",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.agents.scriptwriter",
+        "target": "shopee_studio.agents.registry",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.agents.scriptwriter",
+        "target": "shopee_studio.llm.client",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.agents.scriptwriter",
+        "target": "shopee_studio.models.product",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.agents.scriptwriter",
+        "target": "shopee_studio.models.script",
         "relation": "imports",
         "provenance": "EXTRACTED"
       },
@@ -385,7 +527,37 @@
       },
       {
         "source": "shopee_studio.cli",
+        "target": "shopee_studio.models.common",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.cli",
+        "target": "shopee_studio.models.product",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.cli",
+        "target": "shopee_studio.models.workflow",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.cli",
+        "target": "shopee_studio.pipeline.phase2",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.cli",
         "target": "shopee_studio.routing.router",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.cli",
+        "target": "shopee_studio.skills.marketing",
         "relation": "imports",
         "provenance": "EXTRACTED"
       },
@@ -422,6 +594,18 @@
       {
         "source": "shopee_studio.graph.builder",
         "target": "shopee_studio.workflow.engine",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.llm",
+        "target": "shopee_studio.llm.client",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.llm.client",
+        "target": "shopee_studio.routing.router",
         "relation": "imports",
         "provenance": "EXTRACTED"
       },
@@ -488,6 +672,78 @@
       {
         "source": "shopee_studio.models.workflow",
         "target": "shopee_studio.models.common",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.pipeline",
+        "target": "shopee_studio.pipeline.phase2",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.pipeline.phase2",
+        "target": "shopee_studio.agents.creative_director",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.pipeline.phase2",
+        "target": "shopee_studio.agents.marketing_research",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.pipeline.phase2",
+        "target": "shopee_studio.agents.product_intelligence",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.pipeline.phase2",
+        "target": "shopee_studio.agents.scriptwriter",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.pipeline.phase2",
+        "target": "shopee_studio.llm.client",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.pipeline.phase2",
+        "target": "shopee_studio.models.common",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.pipeline.phase2",
+        "target": "shopee_studio.models.product",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.pipeline.phase2",
+        "target": "shopee_studio.models.script",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.pipeline.phase2",
+        "target": "shopee_studio.models.workflow",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.pipeline.phase2",
+        "target": "shopee_studio.skills.marketing",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.pipeline.phase2",
+        "target": "shopee_studio.workflow.engine",
         "relation": "imports",
         "provenance": "EXTRACTED"
       },
@@ -572,6 +828,12 @@
       {
         "source": "shopee_studio.routing",
         "target": "shopee_studio.routing.router",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.skills",
+        "target": "shopee_studio.skills.marketing",
         "relation": "imports",
         "provenance": "EXTRACTED"
       },

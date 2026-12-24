@@ -1,15 +1,15 @@
 # Knowledge Graph Report — Shopee Affiliate AI Studio
 
-> **Generated:** 2026-12-24T14:27:57.467926+00:00  
+> **Generated:** 2026-12-24T14:47:32.307822+00:00  
 > **Generator:** `shopee_studio.graph.builder (local AST companion to Graphify)`  
-> **Note:** Antigravity `graphify_graphify` MCP is signed in (`arief-s-workspace-d4dc0a`), but GitHub is not yet connected (`state: needs_github`, `repositories: []`). This report is generated deterministically from local Python AST and registry schemas until the repo is pushed to GitHub and indexed.
+> **Note:** Antigravity `graphify_graphify` MCP is signed in and indexed for `arief-sys/shopee-affiliate-ai-agent` (commit `af27f9b`: `288` nodes, `769` edges, `15` communities). This report is also generated deterministically from local Python AST and registry schemas for immediate uncommitted change inspection.
 
 ## Summary Metrics
 
 | Metric | Count | Provenance |
 |---|---|---|
-| Python Modules | `27` | EXTRACTED |
-| Module Import Edges | `47` | EXTRACTED |
+| Python Modules | `37` | EXTRACTED |
+| Module Import Edges | `89` | EXTRACTED |
 | Registered Agents | `12` | EXTRACTED |
 | Registered Providers | `14` | EXTRACTED |
 | Workflow Stages | `16` | EXTRACTED |
