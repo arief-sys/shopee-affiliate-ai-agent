@@ -1,0 +1,49 @@
+flowchart LR
+    agent_master_orchestrator["Master Orchestrator Agent"]
+    agent_product_intelligence["Product Intelligence Agent"]
+    agent_marketing_research["Marketing Research Agent"]
+    agent_creative_director["Creative Director Agent"]
+    agent_scriptwriter["Scriptwriter Agent"]
+    agent_voice_production["Voice Production Agent"]
+    agent_footage_intelligence["Footage Intelligence & Multi-Angle Director"]
+    agent_visual_production["Visual Production Agent"]
+    agent_video_editor["Video Editor Agent"]
+    agent_caption["Caption Intelligence Agent"]
+    agent_social_packaging["Social Packaging Agent"]
+    agent_quality_assurance["Quality Assurance Agent"]
+    stage_INPUT_RECEIVED["INPUT_RECEIVED"]
+    stage_PRODUCT_ANALYSIS["PRODUCT_ANALYSIS"]
+    stage_MARKETING_RESEARCH["MARKETING_RESEARCH"]
+    stage_CREATIVE_BRIEF["CREATIVE_BRIEF"]
+    stage_SCRIPT_GENERATION["SCRIPT_GENERATION"]
+    stage_SCRIPT_APPROVAL["SCRIPT_APPROVAL"]
+    stage_VOICE_GENERATION["VOICE_GENERATION"]
+    stage_FOOTAGE_ANALYSIS["FOOTAGE_ANALYSIS"]
+    stage_VISUAL_PRODUCTION["VISUAL_PRODUCTION"]
+    stage_STORYBOARD_APPROVAL["STORYBOARD_APPROVAL"]
+    stage_VIDEO_EDITING["VIDEO_EDITING"]
+    stage_CAPTION_GENERATION["CAPTION_GENERATION"]
+    stage_RENDERING["RENDERING"]
+    stage_QUALITY_CONTROL["QUALITY_CONTROL"]
+    stage_FINAL_APPROVAL["FINAL_APPROVAL"]
+    stage_EXPORT_READY["EXPORT_READY"]
+    agent_master_orchestrator -->|owns| stage_INPUT_RECEIVED
+    agent_master_orchestrator -->|owns| stage_EXPORT_READY
+    agent_product_intelligence -->|owns| stage_PRODUCT_ANALYSIS
+    agent_marketing_research -->|owns| stage_MARKETING_RESEARCH
+    agent_creative_director -->|owns| stage_CREATIVE_BRIEF
+    agent_scriptwriter -->|owns| stage_SCRIPT_GENERATION
+    agent_scriptwriter -->|owns| stage_SCRIPT_APPROVAL
+    agent_voice_production -->|owns| stage_VOICE_GENERATION
+    agent_footage_intelligence -->|owns| stage_FOOTAGE_ANALYSIS
+    agent_visual_production -->|owns| stage_VISUAL_PRODUCTION
+    agent_visual_production -->|owns| stage_STORYBOARD_APPROVAL
+    agent_video_editor -->|owns| stage_VIDEO_EDITING
+    agent_video_editor -->|owns| stage_RENDERING
+    agent_caption -->|owns| stage_CAPTION_GENERATION
+    agent_quality_assurance -->|owns| stage_QUALITY_CONTROL
+    agent_quality_assurance -->|owns| stage_FINAL_APPROVAL
+    agent_marketing_research -.->|"informs_creative_angles (inferred)"| agent_scriptwriter
+    agent_product_intelligence -.->|"supplies_fact_baseline (inferred)"| agent_quality_assurance
+    agent_footage_intelligence -.->|"supplies_shot_selection (inferred)"| agent_video_editor
+    agent_social_packaging -.->|"supplies_disclosure_and_copy (inferred)"| agent_quality_assurance

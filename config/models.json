@@ -1,0 +1,243 @@
+{
+  "version": "1.0.0",
+  "verified_date": "2026-12-24",
+  "ide_models": {
+    "Gemini Neon High": {
+      "ide_display_name": "Gemini 4 Neon (High)",
+      "api_equivalent": "gemini-4-neon",
+      "thinking_level": "high",
+      "note": "Antigravity IDE reasoning tier alias; not a literal public REST model ID."
+    },
+    "Gemini Carbon High": {
+      "ide_display_name": "Gemini 4 Carbon (High)",
+      "api_equivalent": "gemini-4-carbon",
+      "thinking_level": "high",
+      "note": "Antigravity IDE reasoning tier alias; not a literal public REST model ID."
+    }
+  },
+  "models": {
+    "gemini-4-carbon": {
+      "provider": "google_gemini",
+      "modality": "text_multimodal",
+      "tier": "paid",
+      "context_tokens": 1000000,
+      "status": "Requires paid API access"
+    },
+    "gemini-4-neon": {
+      "provider": "google_gemini",
+      "modality": "text_multimodal",
+      "tier": "paid",
+      "context_tokens": 1000000,
+      "status": "Requires paid API access"
+    },
+    "gemini-helium": {
+      "provider": "google_gemini",
+      "modality": "text_multimodal",
+      "tier": "free_or_paid",
+      "context_tokens": 1000000,
+      "status": "Requires authentication"
+    },
+    "gemini-4-hydrogen": {
+      "provider": "google_gemini",
+      "modality": "text_multimodal",
+      "tier": "free_or_paid",
+      "context_tokens": 1000000,
+      "status": "Requires authentication"
+    },
+    "gemini-3.5-flash-lite": {
+      "provider": "google_gemini",
+      "modality": "text_multimodal",
+      "tier": "free_or_paid",
+      "context_tokens": 1000000,
+      "status": "Requires authentication"
+    },
+    "gemini-3.1-flash-lite": {
+      "provider": "google_gemini",
+      "modality": "text_multimodal",
+      "tier": "free_or_paid",
+      "context_tokens": 1000000,
+      "status": "Requires authentication"
+    },
+    "gemini-3.8-flash-tts": {
+      "provider": "google_gemini",
+      "modality": "tts",
+      "tier": "free_or_paid",
+      "status": "Requires authentication"
+    },
+    "gemini-3.8-flash-lite-tts": {
+      "provider": "google_gemini",
+      "modality": "tts",
+      "tier": "free_or_paid",
+      "status": "Requires authentication"
+    },
+    "gemini-transcribe-1": {
+      "provider": "google_gemini",
+      "modality": "stt",
+      "tier": "free_or_paid",
+      "api_version": "v1beta",
+      "status": "Requires authentication"
+    },
+    "gemini-nano-banana-3": {
+      "provider": "google_gemini",
+      "modality": "image_generation",
+      "tier": "paid",
+      "status": "Requires paid API access"
+    },
+    "gemini-nano-banana-2.1": {
+      "provider": "google_gemini",
+      "modality": "image_generation",
+      "tier": "free_or_paid",
+      "status": "Requires authentication"
+    },
+    "gemini-3-pro-image": {
+      "provider": "google_gemini",
+      "modality": "image_generation",
+      "tier": "paid",
+      "status": "Requires paid API access"
+    },
+    "gemini-3.1-flash-lite-image": {
+      "provider": "google_gemini",
+      "modality": "image_generation",
+      "tier": "free_or_paid",
+      "status": "Requires authentication"
+    },
+    "gemini-omni-1.2-flash": {
+      "provider": "google_gemini",
+      "modality": "video_generation",
+      "tier": "paid",
+      "status": "Requires paid API access"
+    },
+    "lyria-4": {
+      "provider": "google_gemini",
+      "modality": "music_generation",
+      "tier": "paid",
+      "api_version": "v1beta",
+      "status": "Requires paid API access"
+    },
+    "lyria-3.5": {
+      "provider": "google_gemini",
+      "modality": "music_generation",
+      "tier": "paid",
+      "api_version": "v1beta",
+      "status": "Requires paid API access"
+    },
+    "lyria-3-clip-preview": {
+      "provider": "google_gemini",
+      "modality": "music_generation",
+      "tier": "paid",
+      "api_version": "v1beta",
+      "status": "Requires paid API access"
+    },
+    "gemini-decision-2": {
+      "provider": "google_gemini",
+      "modality": "decision",
+      "tier": "paid",
+      "api_version": "v1beta",
+      "status": "Requires paid API access"
+    },
+    "gemini-embedding-2": {
+      "provider": "google_gemini",
+      "modality": "embedding",
+      "tier": "free_or_paid",
+      "status": "Requires authentication"
+    },
+    "gemini-embedding-001": {
+      "provider": "google_gemini",
+      "modality": "embedding",
+      "tier": "free_or_paid",
+      "status": "Requires authentication"
+    }
+  },
+  "unsupported_aliases": {
+    "Gemini Omni 2.1 Flash": {
+      "replacement": "gemini-omni-1.2-flash",
+      "reason": "Unsupported public Gemini API model identifier. Official GA Gemini Omni video model is gemini-omni-1.2-flash (released Nov 5, 2026)."
+    },
+    "gemini-omni-2.1-flash": {
+      "replacement": "gemini-omni-1.2-flash",
+      "reason": "Unsupported public Gemini API model identifier. Official GA Gemini Omni video model is gemini-omni-1.2-flash."
+    },
+    "gemini-omni-1.1-flash": {
+      "replacement": "gemini-omni-1.2-flash",
+      "reason": "Auto-routes to gemini-omni-1.2-flash effective Dec 3, 2026."
+    }
+  },
+  "deprecated_prefixes": [
+    {
+      "prefix": "gemini-2.5-",
+      "tts_replacement": "gemini-3.8-flash-tts",
+      "default_replacement": "gemini-helium",
+      "reason": "Legacy Gemini 2.5 models are deprecated and must not be used."
+    },
+    {
+      "prefix": "gemini-2.0-",
+      "tts_replacement": "gemini-3.8-flash-tts",
+      "default_replacement": "gemini-helium",
+      "reason": "Legacy Gemini 2.0 models are deprecated and must not be used."
+    },
+    {
+      "prefix": "gemini-1.5-",
+      "tts_replacement": "gemini-3.8-flash-tts",
+      "default_replacement": "gemini-helium",
+      "reason": "Legacy Gemini 1.5 models are deprecated and must not be used."
+    },
+    {
+      "prefix": "gemini-4-argon",
+      "tts_replacement": "gemini-3.8-flash-tts",
+      "default_replacement": "gemini-4-neon",
+      "reason": "Deprecated model; use gemini-4-neon or gemini-helium."
+    },
+    {
+      "prefix": "lyria-realtime-exp",
+      "tts_replacement": "lyria-4",
+      "default_replacement": "lyria-4",
+      "reason": "Live Music API shut down Dec 15, 2026; use lyria-4."
+    }
+  ],
+  "task_profiles": {
+    "reasoning": {
+      "primary": "gemini-4-neon",
+      "fallbacks": ["gemini-4-carbon", "gemini-helium"]
+    },
+    "marketing_strategy": {
+      "primary": "gemini-4-neon",
+      "fallbacks": ["gemini-4-carbon", "gemini-helium"]
+    },
+    "scriptwriting": {
+      "primary": "gemini-4-neon",
+      "fallbacks": ["gemini-helium", "gemini-3.5-flash-lite"]
+    },
+    "fast_utility": {
+      "primary": "gemini-3.5-flash-lite",
+      "fallbacks": ["gemini-3.1-flash-lite", "gemini-helium"]
+    },
+    "multimodal_analysis": {
+      "primary": "gemini-4-neon",
+      "fallbacks": ["gemini-helium", "gemini-4-hydrogen"]
+    },
+    "tts": {
+      "primary": "gemini-3.8-flash-tts",
+      "fallbacks": ["gemini-3.8-flash-lite-tts"]
+    },
+    "transcription": {
+      "primary": "gemini-transcribe-1",
+      "fallbacks": ["gemini-4-neon"]
+    },
+    "image_generation": {
+      "primary": "gemini-nano-banana-3",
+      "fallbacks": ["gemini-nano-banana-2.1", "gemini-3.1-flash-lite-image"]
+    },
+    "video_generation": {
+      "primary": "gemini-omni-1.2-flash",
+      "fallbacks": []
+    },
+    "music_generation": {
+      "primary": "lyria-4",
+      "fallbacks": ["lyria-3.5", "lyria-3-clip-preview"]
+    },
+    "quality_decision": {
+      "primary": "gemini-decision-2",
+      "fallbacks": ["gemini-helium"]
+    }
+  }
+}

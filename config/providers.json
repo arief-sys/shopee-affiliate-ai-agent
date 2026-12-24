@@ -1,0 +1,171 @@
+{
+  "version": "1.0.0",
+  "verified_date": "2026-12-24",
+  "voice_providers": {
+    "gemini_tts": {
+      "name": "Google AI Studio / Gemini TTS",
+      "adapter": "GeminiTTSProvider",
+      "license": "Proprietary API",
+      "auth_type": "api_key",
+      "env_var": "GEMINI_API_KEY",
+      "languages": ["id", "en"],
+      "isolated_out_of_process": false,
+      "commercial_safe": true,
+      "status": "Requires authentication",
+      "role": "Primary cloud TTS (gemini-3.8-flash-tts, 24kHz WAV)"
+    },
+    "elevenlabs": {
+      "name": "ElevenLabs Hosted MCP",
+      "adapter": "ElevenLabsProvider",
+      "license": "Proprietary SaaS",
+      "auth_type": "oauth_mcp",
+      "env_var": "ELEVENLABS_API_KEY",
+      "mcp_server": "elevenlabs_elevenlabs",
+      "languages": ["id", "en"],
+      "isolated_out_of_process": false,
+      "commercial_safe": true,
+      "status": "Installed but not verified",
+      "role": "High-expression commercial voiceovers & voice design"
+    },
+    "voicestudio": {
+      "name": "VoiceStudio (Local)",
+      "adapter": "VoiceStudioProvider",
+      "license": "AGPL-3.0",
+      "auth_type": "local_http",
+      "env_var": "VOICESTUDIO_BASE_URL",
+      "languages": ["id", "en"],
+      "isolated_out_of_process": true,
+      "commercial_safe": false,
+      "commercial_note": "Verify individual downloaded model weight licenses (e.g. OmniVoice CC-BY-NC) before commercial use.",
+      "status": "Available but not installed",
+      "role": "Optional offline TTS/ASR via isolated HTTP/CLI"
+    }
+  },
+  "video_engines": {
+    "ffmpeg": {
+      "name": "FFmpeg 9.1",
+      "adapter": "FFmpegEngine",
+      "license": "GPL-3.0 (external binary)",
+      "isolated_out_of_process": true,
+      "commercial_safe": true,
+      "status": "Installed and verified",
+      "role": "Primary media processing, cutting, audio mux, loudness, contact sheets, H.264/AAC export & QA"
+    },
+    "hyperframes": {
+      "name": "HeyGen HyperFrames",
+      "adapter": "HyperFramesEngine",
+      "license": "Apache-2.0",
+      "isolated_out_of_process": true,
+      "commercial_safe": true,
+      "status": "Available but not installed",
+      "role": "Primary HTML/CSS programmable motion graphics, overlays & kinetic captions"
+    },
+    "openmotion": {
+      "name": "OpenMotion Studio",
+      "adapter": "OpenMotionEngine",
+      "license": "Apache-2.0",
+      "mcp_server": "openmotion",
+      "isolated_out_of_process": true,
+      "commercial_safe": true,
+      "status": "Available but not installed",
+      "role": "Optional editable motion project & template studio"
+    },
+    "openmontage": {
+      "name": "OpenMontage",
+      "adapter": "OpenMontageEngine",
+      "license": "AGPL-3.0",
+      "isolated_out_of_process": true,
+      "commercial_safe": true,
+      "commercial_note": "AGPL-3.0 network/distribution copyleft applies; keep strictly out-of-process.",
+      "status": "Available but not installed",
+      "role": "Optional isolated end-to-end video workflow adapter"
+    }
+  },
+  "media_providers": {
+    "gemini_omni": {
+      "name": "Gemini Omni 1.2 Flash",
+      "adapter": "GeminiOmniProvider",
+      "license": "Proprietary API",
+      "auth_type": "api_key",
+      "env_var": "GEMINI_API_KEY",
+      "isolated_out_of_process": false,
+      "commercial_safe": true,
+      "requires_spend_approval": true,
+      "status": "Requires paid API access",
+      "role": "Optional B-roll, I2V, keyframe transitions & extensions (3s-15s)"
+    },
+    "kling_ai": {
+      "name": "Kling AI",
+      "adapter": "KlingAIProvider",
+      "license": "Proprietary SaaS",
+      "auth_type": "oauth_mcp",
+      "mcp_server": "kling-ai_kling-ai",
+      "isolated_out_of_process": false,
+      "commercial_safe": true,
+      "requires_spend_approval": true,
+      "status": "Requires authentication",
+      "role": "Optional B-roll & motion-control generation (credits required)"
+    },
+    "flexclip": {
+      "name": "FlexClip MCP",
+      "adapter": "FlexClipProvider",
+      "license": "Proprietary SaaS",
+      "auth_type": "browser_login_mcp",
+      "mcp_server": "flexclip",
+      "isolated_out_of_process": true,
+      "commercial_safe": true,
+      "requires_spend_approval": false,
+      "status": "Installed but not verified",
+      "role": "Optional editable cloud video editor (pre-installed MCP; verify via editor_status)"
+    },
+    "invideo": {
+      "name": "InVideo MCP",
+      "adapter": "InVideoProvider",
+      "license": "Proprietary SaaS",
+      "auth_type": "oauth_mcp",
+      "mcp_server": "invideo",
+      "isolated_out_of_process": false,
+      "commercial_safe": true,
+      "requires_spend_approval": true,
+      "status": "Available but not installed",
+      "role": "Optional script-to-timeline cloud editor"
+    },
+    "heygen": {
+      "name": "HeyGen",
+      "adapter": "HeyGenProvider",
+      "license": "Proprietary SaaS",
+      "auth_type": "api_key",
+      "env_var": "HEYGEN_API_KEY",
+      "isolated_out_of_process": false,
+      "commercial_safe": true,
+      "requires_spend_approval": true,
+      "status": "Available but not installed",
+      "role": "Optional talking avatar / presenter clips"
+    },
+    "wan": {
+      "name": "Alibaba Wan (DashScope)",
+      "adapter": "WanProvider",
+      "license": "Proprietary API / Open Weights",
+      "auth_type": "api_key",
+      "env_var": "DASHSCOPE_API_KEY",
+      "isolated_out_of_process": false,
+      "commercial_safe": true,
+      "requires_spend_approval": true,
+      "status": "Available but not installed",
+      "role": "Optional T2V/I2V generation via DashScope REST API"
+    },
+    "dreamina": {
+      "name": "Dreamina (ByteDance / CapCut)",
+      "adapter": "DreaminaProvider",
+      "license": "Proprietary SaaS",
+      "auth_type": "unofficial_bridge",
+      "env_var": "DREAMINA_API_TOKEN",
+      "isolated_out_of_process": true,
+      "commercial_safe": false,
+      "commercial_note": "No verified official Antigravity MCP; lower priority due to bridge stability.",
+      "requires_spend_approval": true,
+      "status": "Available but not installed",
+      "role": "Low-priority optional creative B-roll bridge"
+    }
+  }
+}

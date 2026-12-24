@@ -1,0 +1,75 @@
+flowchart TD
+    shopee_studio["shopee_studio"]
+    shopee_studio___main__["shopee_studio.__main__"]
+    shopee_studio_agents["shopee_studio.agents"]
+    shopee_studio_agents_base["shopee_studio.agents.base"]
+    shopee_studio_agents_registry["shopee_studio.agents.registry"]
+    shopee_studio_audit["shopee_studio.audit"]
+    shopee_studio_audit_inspector["shopee_studio.audit.inspector"]
+    shopee_studio_cli["shopee_studio.cli"]
+    shopee_studio_graph["shopee_studio.graph"]
+    shopee_studio_graph_builder["shopee_studio.graph.builder"]
+    shopee_studio_models["shopee_studio.models"]
+    shopee_studio_models_audio["shopee_studio.models.audio"]
+    shopee_studio_models_common["shopee_studio.models.common"]
+    shopee_studio_models_footage["shopee_studio.models.footage"]
+    shopee_studio_models_product["shopee_studio.models.product"]
+    shopee_studio_models_production["shopee_studio.models.production"]
+    shopee_studio_models_script["shopee_studio.models.script"]
+    shopee_studio_models_workflow["shopee_studio.models.workflow"]
+    shopee_studio_providers["shopee_studio.providers"]
+    shopee_studio_providers_base["shopee_studio.providers.base"]
+    shopee_studio_providers_media["shopee_studio.providers.media"]
+    shopee_studio_providers_video["shopee_studio.providers.video"]
+    shopee_studio_providers_voice["shopee_studio.providers.voice"]
+    shopee_studio_routing["shopee_studio.routing"]
+    shopee_studio_routing_router["shopee_studio.routing.router"]
+    shopee_studio_workflow["shopee_studio.workflow"]
+    shopee_studio_workflow_engine["shopee_studio.workflow.engine"]
+    shopee_studio___main__ --> shopee_studio_cli
+    shopee_studio_agents --> shopee_studio_agents_base
+    shopee_studio_agents --> shopee_studio_agents_registry
+    shopee_studio_agents_base --> shopee_studio_models_workflow
+    shopee_studio_agents_registry --> shopee_studio_agents_base
+    shopee_studio_agents_registry --> shopee_studio_models_workflow
+    shopee_studio_audit --> shopee_studio_audit_inspector
+    shopee_studio_audit_inspector --> shopee_studio_models_common
+    shopee_studio_cli --> shopee_studio_agents_registry
+    shopee_studio_cli --> shopee_studio_audit_inspector
+    shopee_studio_cli --> shopee_studio_graph_builder
+    shopee_studio_cli --> shopee_studio_routing_router
+    shopee_studio_cli --> shopee_studio_workflow_engine
+    shopee_studio_graph --> shopee_studio_graph_builder
+    shopee_studio_graph_builder --> shopee_studio_agents_registry
+    shopee_studio_graph_builder --> shopee_studio_models_workflow
+    shopee_studio_graph_builder --> shopee_studio_providers_media
+    shopee_studio_graph_builder --> shopee_studio_workflow_engine
+    shopee_studio_models --> shopee_studio_models_audio
+    shopee_studio_models --> shopee_studio_models_common
+    shopee_studio_models --> shopee_studio_models_footage
+    shopee_studio_models --> shopee_studio_models_product
+    shopee_studio_models --> shopee_studio_models_production
+    shopee_studio_models --> shopee_studio_models_script
+    shopee_studio_models --> shopee_studio_models_workflow
+    shopee_studio_models_footage --> shopee_studio_models_common
+    shopee_studio_models_product --> shopee_studio_models_common
+    shopee_studio_models_production --> shopee_studio_models_common
+    shopee_studio_models_workflow --> shopee_studio_models_common
+    shopee_studio_providers --> shopee_studio_providers_base
+    shopee_studio_providers --> shopee_studio_providers_media
+    shopee_studio_providers --> shopee_studio_providers_video
+    shopee_studio_providers --> shopee_studio_providers_voice
+    shopee_studio_providers_base --> shopee_studio_models_common
+    shopee_studio_providers_media --> shopee_studio_models_common
+    shopee_studio_providers_media --> shopee_studio_providers_base
+    shopee_studio_providers_media --> shopee_studio_providers_video
+    shopee_studio_providers_media --> shopee_studio_providers_voice
+    shopee_studio_providers_video --> shopee_studio_models_common
+    shopee_studio_providers_video --> shopee_studio_providers_base
+    shopee_studio_providers_voice --> shopee_studio_models_common
+    shopee_studio_providers_voice --> shopee_studio_providers_base
+    shopee_studio_routing --> shopee_studio_routing_router
+    shopee_studio_workflow --> shopee_studio_workflow_engine
+    shopee_studio_workflow_engine --> shopee_studio_models_common
+    shopee_studio_workflow_engine --> shopee_studio_models_production
+    shopee_studio_workflow_engine --> shopee_studio_models_workflow

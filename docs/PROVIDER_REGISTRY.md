@@ -1,0 +1,32 @@
+# Provider Registry — Human-Readable Mirror of `config/providers.json`
+
+Programmatic source of truth: [`config/providers.json`](../config/providers.json), consumed by `src/shopee_studio/providers/`.
+
+## Voice Providers
+
+| Provider ID | Adapter Class | License | Commercial Safe? | Isolation | Status |
+|---|---|---|---|---|---|
+| `gemini_tts` | `GeminiTTSProvider` | Proprietary API | Yes (per Google ToS) | API | Requires authentication (`GEMINI_API_KEY`) |
+| `elevenlabs` | `ElevenLabsProvider` | Proprietary SaaS | Yes (per plan) | Hosted OAuth MCP | Installed but not verified |
+| `voicestudio` | `VoiceStudioProvider` | **AGPL-3.0** (+ weights) | Verify each model weight | **Out-of-process HTTP/CLI** | Available but not installed |
+
+## Video & Motion Engines
+
+| Provider ID | Adapter Class | License | Role | Isolation | Status |
+|---|---|---|---|---|---|
+| `ffmpeg` | `FFmpegEngine` | GPLv3 binary | Primary cut/mux/audio/QA/export engine | Subprocess | **Installed and verified** (`9.1`) |
+| `hyperframes` | `HyperFramesEngine` | Apache-2.0 | Primary HTML/CSS motion & dynamic captions | Node CLI | Available but not installed |
+| `openmotion` | `OpenMotionEngine` | Apache-2.0 | Optional editable motion studio & templates | MCP / CLI | Available but not installed |
+| `openmontage` | `OpenMontageEngine` | **AGPL-3.0** | Optional end-to-end pipeline adapter | **Out-of-process subprocess** | Available but not installed |
+
+## AI Media & Cloud Editor Providers
+
+| Provider ID | Adapter Class | License / Type | Auth | Role | Status |
+|---|---|---|---|---|---|
+| `gemini_omni` | `GeminiOmniProvider` | Proprietary API | `GEMINI_API_KEY` | Optional B-roll / I2V / transitions (`gemini-omni-1.2-flash`) | Requires paid API access |
+| `kling_ai` | `KlingAIProvider` | Proprietary SaaS | Native OAuth MCP | Optional B-roll / motion control | Requires authentication |
+| `flexclip` | `FlexClipProvider` | Proprietary SaaS | Local MCP + browser login | Optional editable cloud video project | Installed but not verified |
+| `invideo` | `InVideoProvider` | Proprietary SaaS | Remote MCP OAuth | Optional script-to-timeline editor | Available but not installed |
+| `heygen` | `HeyGenProvider` | Proprietary SaaS | REST v3 / Remote MCP | Optional presenter/avatar clips | Available but not installed |
+| `wan` | `WanProvider` | Open weights / DashScope | `DASHSCOPE_API_KEY` | Optional T2V/I2V API adapter | Available but not installed |
+| `dreamina` | `DreaminaProvider` | Proprietary (ByteDance) | Third-party bridge | Low-priority optional B-roll | Available but not installed |

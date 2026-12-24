@@ -1,0 +1,31 @@
+flowchart LR
+    ag_master_orchestrator["master_orchestrator"]
+    mcp_gemini_api_gemini_api_docs["MCP: gemini-api_gemini-api-docs"]
+    ag_master_orchestrator --> mcp_gemini_api_gemini_api_docs
+    ag_product_intelligence["product_intelligence"]
+    ag_product_intelligence --> mcp_gemini_api_gemini_api_docs
+    ag_marketing_research["marketing_research"]
+    ag_marketing_research --> mcp_gemini_api_gemini_api_docs
+    ag_creative_director["creative_director"]
+    mcp_canva_canva["MCP: canva_canva"]
+    ag_creative_director --> mcp_canva_canva
+    ag_creative_director["creative_director"]
+    mcp_figma_figma["MCP: figma_figma"]
+    ag_creative_director --> mcp_figma_figma
+    ag_scriptwriter["scriptwriter"]
+    ag_scriptwriter --> mcp_gemini_api_gemini_api_docs
+    ag_voice_production["voice_production"]
+    mcp_elevenlabs_elevenlabs["MCP: elevenlabs_elevenlabs"]
+    ag_voice_production --> mcp_elevenlabs_elevenlabs
+    ag_visual_production["visual_production"]
+    mcp_kling_ai_kling_ai["MCP: kling-ai_kling-ai"]
+    ag_visual_production --> mcp_kling_ai_kling_ai
+    ag_visual_production["visual_production"]
+    ag_visual_production --> mcp_canva_canva
+    ag_video_editor["video_editor"]
+    mcp_flexclip["MCP: flexclip"]
+    ag_video_editor --> mcp_flexclip
+    ag_caption["caption"]
+    ag_caption --> mcp_gemini_api_gemini_api_docs
+    ag_social_packaging["social_packaging"]
+    ag_social_packaging --> mcp_canva_canva

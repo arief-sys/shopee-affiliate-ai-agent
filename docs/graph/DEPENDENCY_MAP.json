@@ -1,0 +1,802 @@
+{
+  "generated_at": "2026-12-24T14:27:57.467926+00:00",
+  "generator": "shopee_studio.graph.builder (local AST companion to Graphify)",
+  "summary": {
+    "python_modules": 27,
+    "extracted_import_edges": 47,
+    "agents": 12,
+    "providers": 14,
+    "workflow_stages": 16,
+    "extracted_agent_stage_edges": 16,
+    "extracted_mcp_edges": 12,
+    "inferred_edges": 4,
+    "duplicate_stage_owners": {},
+    "stage_owner_mismatches": []
+  },
+  "nodes": {
+    "modules": [
+      "shopee_studio",
+      "shopee_studio.__main__",
+      "shopee_studio.agents",
+      "shopee_studio.agents.base",
+      "shopee_studio.agents.registry",
+      "shopee_studio.audit",
+      "shopee_studio.audit.inspector",
+      "shopee_studio.cli",
+      "shopee_studio.graph",
+      "shopee_studio.graph.builder",
+      "shopee_studio.models",
+      "shopee_studio.models.audio",
+      "shopee_studio.models.common",
+      "shopee_studio.models.footage",
+      "shopee_studio.models.product",
+      "shopee_studio.models.production",
+      "shopee_studio.models.script",
+      "shopee_studio.models.workflow",
+      "shopee_studio.providers",
+      "shopee_studio.providers.base",
+      "shopee_studio.providers.media",
+      "shopee_studio.providers.video",
+      "shopee_studio.providers.voice",
+      "shopee_studio.routing",
+      "shopee_studio.routing.router",
+      "shopee_studio.workflow",
+      "shopee_studio.workflow.engine"
+    ],
+    "agents": [
+      {
+        "id": "master_orchestrator",
+        "type": "agent",
+        "display_name": "Master Orchestrator Agent",
+        "owned_stages": [
+          "INPUT_RECEIVED",
+          "EXPORT_READY"
+        ],
+        "human_approval_gate": false,
+        "provenance": "EXTRACTED"
+      },
+      {
+        "id": "product_intelligence",
+        "type": "agent",
+        "display_name": "Product Intelligence Agent",
+        "owned_stages": [
+          "PRODUCT_ANALYSIS"
+        ],
+        "human_approval_gate": false,
+        "provenance": "EXTRACTED"
+      },
+      {
+        "id": "marketing_research",
+        "type": "agent",
+        "display_name": "Marketing Research Agent",
+        "owned_stages": [
+          "MARKETING_RESEARCH"
+        ],
+        "human_approval_gate": false,
+        "provenance": "EXTRACTED"
+      },
+      {
+        "id": "creative_director",
+        "type": "agent",
+        "display_name": "Creative Director Agent",
+        "owned_stages": [
+          "CREATIVE_BRIEF"
+        ],
+        "human_approval_gate": false,
+        "provenance": "EXTRACTED"
+      },
+      {
+        "id": "scriptwriter",
+        "type": "agent",
+        "display_name": "Scriptwriter Agent",
+        "owned_stages": [
+          "SCRIPT_GENERATION",
+          "SCRIPT_APPROVAL"
+        ],
+        "human_approval_gate": true,
+        "provenance": "EXTRACTED"
+      },
+      {
+        "id": "voice_production",
+        "type": "agent",
+        "display_name": "Voice Production Agent",
+        "owned_stages": [
+          "VOICE_GENERATION"
+        ],
+        "human_approval_gate": false,
+        "provenance": "EXTRACTED"
+      },
+      {
+        "id": "footage_intelligence",
+        "type": "agent",
+        "display_name": "Footage Intelligence & Multi-Angle Director",
+        "owned_stages": [
+          "FOOTAGE_ANALYSIS"
+        ],
+        "human_approval_gate": false,
+        "provenance": "EXTRACTED"
+      },
+      {
+        "id": "visual_production",
+        "type": "agent",
+        "display_name": "Visual Production Agent",
+        "owned_stages": [
+          "VISUAL_PRODUCTION",
+          "STORYBOARD_APPROVAL"
+        ],
+        "human_approval_gate": true,
+        "provenance": "EXTRACTED"
+      },
+      {
+        "id": "video_editor",
+        "type": "agent",
+        "display_name": "Video Editor Agent",
+        "owned_stages": [
+          "VIDEO_EDITING",
+          "RENDERING"
+        ],
+        "human_approval_gate": false,
+        "provenance": "EXTRACTED"
+      },
+      {
+        "id": "caption",
+        "type": "agent",
+        "display_name": "Caption Intelligence Agent",
+        "owned_stages": [
+          "CAPTION_GENERATION"
+        ],
+        "human_approval_gate": false,
+        "provenance": "EXTRACTED"
+      },
+      {
+        "id": "social_packaging",
+        "type": "agent",
+        "display_name": "Social Packaging Agent",
+        "owned_stages": [],
+        "human_approval_gate": false,
+        "provenance": "EXTRACTED"
+      },
+      {
+        "id": "quality_assurance",
+        "type": "agent",
+        "display_name": "Quality Assurance Agent",
+        "owned_stages": [
+          "QUALITY_CONTROL",
+          "FINAL_APPROVAL"
+        ],
+        "human_approval_gate": true,
+        "provenance": "EXTRACTED"
+      }
+    ],
+    "providers": [
+      {
+        "id": "gemini_tts",
+        "type": "provider_voice",
+        "license": "Proprietary API",
+        "isolated_out_of_process": false,
+        "mcp_server": null,
+        "status": "Requires authentication",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "id": "elevenlabs",
+        "type": "provider_voice",
+        "license": "Proprietary SaaS",
+        "isolated_out_of_process": false,
+        "mcp_server": "elevenlabs_elevenlabs",
+        "status": "Installed but not verified",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "id": "voicestudio",
+        "type": "provider_voice",
+        "license": "AGPL-3.0",
+        "isolated_out_of_process": true,
+        "mcp_server": null,
+        "status": "Available but not installed",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "id": "ffmpeg",
+        "type": "provider_video_engine",
+        "license": "GPL-3.0 (external binary)",
+        "isolated_out_of_process": true,
+        "mcp_server": null,
+        "status": "Installed and verified",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "id": "hyperframes",
+        "type": "provider_video_engine",
+        "license": "Apache-2.0",
+        "isolated_out_of_process": true,
+        "mcp_server": null,
+        "status": "Available but not installed",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "id": "openmotion",
+        "type": "provider_video_engine",
+        "license": "Apache-2.0",
+        "isolated_out_of_process": true,
+        "mcp_server": "openmotion",
+        "status": "Available but not installed",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "id": "openmontage",
+        "type": "provider_video_engine",
+        "license": "AGPL-3.0",
+        "isolated_out_of_process": true,
+        "mcp_server": null,
+        "status": "Available but not installed",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "id": "gemini_omni",
+        "type": "provider_media_generation",
+        "license": "Proprietary API",
+        "isolated_out_of_process": false,
+        "mcp_server": null,
+        "status": "Requires paid API access",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "id": "kling_ai",
+        "type": "provider_media_generation",
+        "license": "Proprietary SaaS",
+        "isolated_out_of_process": false,
+        "mcp_server": "kling-ai_kling-ai",
+        "status": "Requires authentication",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "id": "flexclip",
+        "type": "provider_media_generation",
+        "license": "Proprietary SaaS",
+        "isolated_out_of_process": true,
+        "mcp_server": "flexclip",
+        "status": "Installed but not verified",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "id": "invideo",
+        "type": "provider_media_generation",
+        "license": "Proprietary SaaS",
+        "isolated_out_of_process": false,
+        "mcp_server": "invideo",
+        "status": "Available but not installed",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "id": "heygen",
+        "type": "provider_media_generation",
+        "license": "Proprietary SaaS",
+        "isolated_out_of_process": false,
+        "mcp_server": null,
+        "status": "Available but not installed",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "id": "wan",
+        "type": "provider_media_generation",
+        "license": "Proprietary API / Open Weights",
+        "isolated_out_of_process": false,
+        "mcp_server": null,
+        "status": "Available but not installed",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "id": "dreamina",
+        "type": "provider_media_generation",
+        "license": "Proprietary SaaS",
+        "isolated_out_of_process": true,
+        "mcp_server": null,
+        "status": "Available but not installed",
+        "provenance": "EXTRACTED"
+      }
+    ],
+    "stages": [
+      "INPUT_RECEIVED",
+      "PRODUCT_ANALYSIS",
+      "MARKETING_RESEARCH",
+      "CREATIVE_BRIEF",
+      "SCRIPT_GENERATION",
+      "SCRIPT_APPROVAL",
+      "VOICE_GENERATION",
+      "FOOTAGE_ANALYSIS",
+      "VISUAL_PRODUCTION",
+      "STORYBOARD_APPROVAL",
+      "VIDEO_EDITING",
+      "CAPTION_GENERATION",
+      "RENDERING",
+      "QUALITY_CONTROL",
+      "FINAL_APPROVAL",
+      "EXPORT_READY"
+    ]
+  },
+  "edges": {
+    "imports": [
+      {
+        "source": "shopee_studio.__main__",
+        "target": "shopee_studio.cli",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.agents",
+        "target": "shopee_studio.agents.base",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.agents",
+        "target": "shopee_studio.agents.registry",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.agents.base",
+        "target": "shopee_studio.models.workflow",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.agents.registry",
+        "target": "shopee_studio.agents.base",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.agents.registry",
+        "target": "shopee_studio.models.workflow",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.audit",
+        "target": "shopee_studio.audit.inspector",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.audit.inspector",
+        "target": "shopee_studio.models.common",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.cli",
+        "target": "shopee_studio.agents.registry",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.cli",
+        "target": "shopee_studio.audit.inspector",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.cli",
+        "target": "shopee_studio.graph.builder",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.cli",
+        "target": "shopee_studio.routing.router",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.cli",
+        "target": "shopee_studio.workflow.engine",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.graph",
+        "target": "shopee_studio.graph.builder",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.graph.builder",
+        "target": "shopee_studio.agents.registry",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.graph.builder",
+        "target": "shopee_studio.models.workflow",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.graph.builder",
+        "target": "shopee_studio.providers.media",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.graph.builder",
+        "target": "shopee_studio.workflow.engine",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.models",
+        "target": "shopee_studio.models.audio",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.models",
+        "target": "shopee_studio.models.common",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.models",
+        "target": "shopee_studio.models.footage",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.models",
+        "target": "shopee_studio.models.product",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.models",
+        "target": "shopee_studio.models.production",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.models",
+        "target": "shopee_studio.models.script",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.models",
+        "target": "shopee_studio.models.workflow",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.models.footage",
+        "target": "shopee_studio.models.common",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.models.product",
+        "target": "shopee_studio.models.common",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.models.production",
+        "target": "shopee_studio.models.common",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.models.workflow",
+        "target": "shopee_studio.models.common",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.providers",
+        "target": "shopee_studio.providers.base",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.providers",
+        "target": "shopee_studio.providers.media",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.providers",
+        "target": "shopee_studio.providers.video",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.providers",
+        "target": "shopee_studio.providers.voice",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.providers.base",
+        "target": "shopee_studio.models.common",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.providers.media",
+        "target": "shopee_studio.models.common",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.providers.media",
+        "target": "shopee_studio.providers.base",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.providers.media",
+        "target": "shopee_studio.providers.video",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.providers.media",
+        "target": "shopee_studio.providers.voice",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.providers.video",
+        "target": "shopee_studio.models.common",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.providers.video",
+        "target": "shopee_studio.providers.base",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.providers.voice",
+        "target": "shopee_studio.models.common",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.providers.voice",
+        "target": "shopee_studio.providers.base",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.routing",
+        "target": "shopee_studio.routing.router",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.workflow",
+        "target": "shopee_studio.workflow.engine",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.workflow.engine",
+        "target": "shopee_studio.models.common",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.workflow.engine",
+        "target": "shopee_studio.models.production",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.workflow.engine",
+        "target": "shopee_studio.models.workflow",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      }
+    ],
+    "agent_stages": [
+      {
+        "source": "master_orchestrator",
+        "target": "INPUT_RECEIVED",
+        "relation": "owns_stage",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "master_orchestrator",
+        "target": "EXPORT_READY",
+        "relation": "owns_stage",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "product_intelligence",
+        "target": "PRODUCT_ANALYSIS",
+        "relation": "owns_stage",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "marketing_research",
+        "target": "MARKETING_RESEARCH",
+        "relation": "owns_stage",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "creative_director",
+        "target": "CREATIVE_BRIEF",
+        "relation": "owns_stage",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "scriptwriter",
+        "target": "SCRIPT_GENERATION",
+        "relation": "owns_stage",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "scriptwriter",
+        "target": "SCRIPT_APPROVAL",
+        "relation": "owns_stage",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "voice_production",
+        "target": "VOICE_GENERATION",
+        "relation": "owns_stage",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "footage_intelligence",
+        "target": "FOOTAGE_ANALYSIS",
+        "relation": "owns_stage",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "visual_production",
+        "target": "VISUAL_PRODUCTION",
+        "relation": "owns_stage",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "visual_production",
+        "target": "STORYBOARD_APPROVAL",
+        "relation": "owns_stage",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "video_editor",
+        "target": "VIDEO_EDITING",
+        "relation": "owns_stage",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "video_editor",
+        "target": "RENDERING",
+        "relation": "owns_stage",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "caption",
+        "target": "CAPTION_GENERATION",
+        "relation": "owns_stage",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "quality_assurance",
+        "target": "QUALITY_CONTROL",
+        "relation": "owns_stage",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "quality_assurance",
+        "target": "FINAL_APPROVAL",
+        "relation": "owns_stage",
+        "provenance": "EXTRACTED"
+      }
+    ],
+    "mcp_links": [
+      {
+        "source": "master_orchestrator",
+        "target": "gemini-api_gemini-api-docs",
+        "relation": "uses_mcp",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "product_intelligence",
+        "target": "gemini-api_gemini-api-docs",
+        "relation": "uses_mcp",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "marketing_research",
+        "target": "gemini-api_gemini-api-docs",
+        "relation": "uses_mcp",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "creative_director",
+        "target": "canva_canva",
+        "relation": "uses_mcp",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "creative_director",
+        "target": "figma_figma",
+        "relation": "uses_mcp",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "scriptwriter",
+        "target": "gemini-api_gemini-api-docs",
+        "relation": "uses_mcp",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "voice_production",
+        "target": "elevenlabs_elevenlabs",
+        "relation": "uses_mcp",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "visual_production",
+        "target": "kling-ai_kling-ai",
+        "relation": "uses_mcp",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "visual_production",
+        "target": "canva_canva",
+        "relation": "uses_mcp",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "video_editor",
+        "target": "flexclip",
+        "relation": "uses_mcp",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "caption",
+        "target": "gemini-api_gemini-api-docs",
+        "relation": "uses_mcp",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "social_packaging",
+        "target": "canva_canva",
+        "relation": "uses_mcp",
+        "provenance": "EXTRACTED"
+      }
+    ],
+    "inferred": [
+      {
+        "source": "marketing_research",
+        "target": "scriptwriter",
+        "relation": "informs_creative_angles",
+        "provenance": "INFERRED"
+      },
+      {
+        "source": "product_intelligence",
+        "target": "quality_assurance",
+        "relation": "supplies_fact_baseline",
+        "provenance": "INFERRED"
+      },
+      {
+        "source": "footage_intelligence",
+        "target": "video_editor",
+        "relation": "supplies_shot_selection",
+        "provenance": "INFERRED"
+      },
+      {
+        "source": "social_packaging",
+        "target": "quality_assurance",
+        "relation": "supplies_disclosure_and_copy",
+        "provenance": "INFERRED"
+      }
+    ]
+  }
+}

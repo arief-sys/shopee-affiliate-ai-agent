@@ -1,0 +1,24 @@
+{
+  "version": "1.0.0",
+  "default_export": {
+    "container": "mp4",
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "shot_duration_defaults_sec": {
+    "quick_impact": [0.5, 1.0],
+    "detail_insert": [1.0, 2.0],
+    "product_showcase": [2.0, 3.0],
+    "demonstration": [3.0, 5.0],
+    "explanatory": [5.0, 7.0]
+  },
+  "target_platforms": [
+    "shopee_video",
+    "tiktok",
+    "instagram_reels"
+  ]
+}
