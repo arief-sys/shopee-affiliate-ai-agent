@@ -406,6 +406,21 @@ def _cmd_run_e2e(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_serve(args: argparse.Namespace) -> int:
+    from shopee_studio.web.app import run_server
+
+    projects_root = Path(args.projects_root) if args.projects_root else None
+    products_root = Path(args.products_root) if args.products_root else None
+    run_server(
+        host=args.host,
+        port=args.port,
+        reload=args.reload,
+        projects_root=projects_root,
+        products_root=products_root,
+    )
+    return 0
+
+
 def _cmd_status(args: argparse.Namespace) -> int:
     engine = ProductionWorkflowEngine()
     state = engine.load_state(args.slug)
@@ -595,6 +610,14 @@ def build_parser() -> argparse.ArgumentParser:
     p_e2e.add_argument("--force", action="store_true")
     p_e2e.add_argument("--projects-root", default=None)
     p_e2e.set_defaults(func=_cmd_run_e2e)
+
+    p_serve = sub.add_parser("serve", help="Start the local Web Studio on http://localhost:3100")
+    p_serve.add_argument("--host", default="127.0.0.1")
+    p_serve.add_argument("--port", type=int, default=3100)
+    p_serve.add_argument("--reload", action="store_true")
+    p_serve.add_argument("--projects-root", default=None)
+    p_serve.add_argument("--products-root", default=None)
+    p_serve.set_defaults(func=_cmd_serve)
 
     p_status = sub.add_parser("status", help="Show workflow status for an existing project")
     p_status.add_argument("slug", help="Project slug")

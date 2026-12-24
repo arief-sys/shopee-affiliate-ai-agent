@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopee Affiliate AI Studio — Localhost 3100</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">SA</div>
+        <div class="brand-text">
+          <strong>Shopee Affiliate</strong>
+          <span>AI Studio v1.0</span>
+        </div>
+      </div>
+
+      <div class="health-pill" id="healthPill">
+        <span class="dot"></span>
+        <span id="healthText">Menghubungkan...</span>
+      </div>
+
+      <button class="btn btn-primary btn-block" id="openNewProjectBtn" type="button">
+        + Proyek Baru / Upload
+      </button>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">Proyek Produksi</div>
+        <div class="project-list" id="projectList">
+          <div class="muted small">Memuat proyek...</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Navigasi Studio">
+        <div class="sidebar-label">Workspace</div>
+        <button class="nav-item active" data-tab="cockpit" type="button">Cockpit Produksi</button>
+        <button class="nav-item" data-tab="preview" type="button">Preview &amp; Export</button>
+        <button class="nav-item" data-tab="content" type="button">Riset, Script &amp; Social</button>
+        <button class="nav-item" data-tab="system" type="button">12 Agents &amp; 14 Providers</button>
+        <button class="nav-item" data-tab="router" type="button">Model Router &amp; Graph</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="muted small">Mode aman: tidak pernah auto-publish</span>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle">Shopee Affiliate AI Studio</h1>
+          <p class="subtitle" id="pageSubtitle">Memuat status ekosistem lokal...</p>
+        </div>
+        <div class="topbar-actions">
+          <span class="badge" id="currentStageBadge">—</span>
+          <button class="btn btn-ghost" id="refreshBtn" type="button">Muat Ulang</button>
+        </div>
+      </header>
+
+      <!-- Live Job Banner -->
+      <div class="job-banner hidden" id="jobBanner" role="status" aria-live="polite">
+        <div class="job-banner-body">
+          <span class="spinner" id="jobSpinner"></span>
+          <span id="jobMessage">Memproses...</span>
+        </div>
+        <button class="btn btn-sm btn-ghost" id="dismissJobBtn" type="button">Tutup</button>
+      </div>
+
+      <!-- Toast -->
+      <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+      <!-- Tab: Cockpit -->
+      <section class="tab-panel active" id="tab-cockpit">
+        <div class="kpi-grid" id="kpiGrid"></div>
+        <div id="cockpitContent">
+          <div class="card empty-state">Pilih atau buat proyek untuk memulai produksi.</div>
+        </div>
+      </section>
+
+      <!-- Tab: Preview & Export -->
+      <section class="tab-panel" id="tab-preview">
+        <div id="previewContent">
+          <div class="card empty-state">Belum ada proyek dipilih.</div>
+        </div>
+      </section>
+
+      <!-- Tab: Riset, Script & Social -->
+      <section class="tab-panel" id="tab-content">
+        <div id="contentTabBody">
+          <div class="card empty-state">Belum ada proyek dipilih.</div>
+        </div>
+      </section>
+
+      <!-- Tab: Agents & Providers -->
+      <section class="tab-panel" id="tab-system">
+        <div class="card">
+          <div class="card-header">
+            <h2>12 Specialized Agent Contracts</h2>
+            <span class="badge badge-ok">0 Duplicate Owners</span>
+          </div>
+          <div class="table-wrap" id="agentsTableWrap"></div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h2>14 Providers (6-Tier Honest Status)</h2>
+          </div>
+          <div class="table-wrap" id="providersTableWrap"></div>
+        </div>
+      </section>
+
+      <!-- Tab: Model Router & Graph -->
+      <section class="tab-panel" id="tab-router">
+        <div class="two-col">
+          <div class="card">
+            <div class="card-header">
+              <h2>Model Router Tester</h2>
+              <span class="badge">Explicit Substitution Log</span>
+            </div>
+            <form id="routeForm" class="stack-sm">
+              <label class="field">
+                <span>Task Profile</span>
+                <select id="routeProfile">
+                  <option value="video_generation">video_generation</option>
+                  <option value="marketing_strategy">marketing_strategy</option>
+                  <option value="scriptwriting">scriptwriting</option>
+                  <option value="multimodal_analysis">multimodal_analysis</option>
+                  <option value="tts">tts</option>
+                  <option value="transcription">transcription</option>
+                  <option value="fast_classification">fast_classification</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Preferred Model (opsional)</span>
+                <input id="routePreferred" type="text" placeholder="mis. Gemini Omni 2.1 Flash">
+              </label>
+              <div class="chip-row">
+                <button class="chip" type="button" data-profile="video_generation" data-model="Gemini Omni 2.1 Flash">Omni 2.1 Flash</button>
+                <button class="chip" type="button" data-profile="marketing_strategy" data-model="Gemini Neon High">Gemini Neon High</button>
+                <button class="chip" type="button" data-profile="tts" data-model="gemini-2.5-flash-preview-tts">Deprecated TTS</button>
+              </div>
+              <button class="btn btn-primary" type="submit">Uji Routing Model</button>
+            </form>
+            <pre class="code-box" id="routeResult">Hasil routing akan muncul di sini.</pre>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h2>Knowledge Graph Health</h2>
+              <span class="badge badge-ok">Local AST</span>
+            </div>
+            <div id="graphStatsWrap" class="stack-sm"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal: New Project / Upload -->
+  <div class="modal-backdrop hidden" id="newProjectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">Buat Proyek Baru / Upload Aset</h2>
+        <button class="btn btn-sm btn-ghost" id="closeModalBtn" type="button" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="segmented" role="tablist">
+        <button class="seg-btn active" data-mode="upload" type="button">Upload Langsung</button>
+        <button class="seg-btn" data-mode="folder" type="button">Dari Folder products/</button>
+      </div>
+
+      <!-- Mode A: Direct Upload -->
+      <form id="uploadForm" class="stack-sm">
+        <div class="two-col-tight">
+          <label class="field">
+            <span>Slug Proyek *</span>
+            <input name="slug" type="text" required pattern="[a-z0-9][a-z0-9_-]{0,63}" placeholder="contoh: tumbler-500ml">
+          </label>
+          <label class="field">
+            <span>Bahasa</span>
+            <select name="language">
+              <option value="id">Bahasa Indonesia (id)</option>
+              <option value="en">English (en)</option>
+            </select>
+          </label>
+        </div>
+        <label class="field">
+          <span>Judul Produk *</span>
+          <input name="product_title" type="text" required placeholder="Nama lengkap produk Shopee">
+        </label>
+        <div class="two-col-tight">
+          <label class="field">
+            <span>Link Afiliasi Shopee</span>
+            <input name="shopee_url" type="url" placeholder="https://s.shopee.co.id/...">
+          </label>
+          <label class="field">
+            <span>Harga Tampil (opsional)</span>
+            <input name="price_display" type="text" placeholder="Rp89.000">
+          </label>
+        </div>
+        <label class="field">
+          <span>Deskripsi Produk</span>
+          <textarea name="description" rows="2" placeholder="Ringkasan produk dan kegunaan utama..."></textarea>
+        </label>
+        <div class="two-col-tight">
+          <label class="field">
+            <span>Spesifikasi (Key: Value per baris)</span>
+            <textarea name="specifications" rows="3" placeholder="Bahan: Stainless steel 304&#10;Kapasitas: 500 ml"></textarea>
+          </label>
+          <label class="field">
+            <span>Penawaran / Promo Tercatat</span>
+            <textarea name="offers" rows="3" placeholder="Satu penawaran per baris (jangan dikarang)"></textarea>
+          </label>
+        </div>
+        <label class="field">
+          <span>Upload Foto &amp; Video Asli Produk</span>
+          <input name="files" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.mp4,.mov,.mkv,.webm">
+        </label>
+        <div class="two-col-tight">
+          <label class="field">
+            <span>Mode Riset &amp; Script</span>
+            <select name="llm_mode">
+              <option value="auto">auto (offline jika tanpa GEMINI_API_KEY)</option>
+              <option value="offline">offline</option>
+              <option value="gemini">gemini</option>
+            </select>
+          </label>
+          <label class="checkbox-field">
+            <input name="run_phase2" type="checkbox" checked>
+            <span>Langsung jalankan Phase 2 sampai SCRIPT_APPROVAL</span>
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-primary" type="submit">Simpan &amp; Buat Proyek</button>
+        </div>
+      </form>
+
+      <!-- Mode B: Ingest Local Folder -->
+      <form id="folderForm" class="stack-sm hidden">
+        <label class="field">
+          <span>Pilih Folder di W:\shopee\products\</span>
+          <select name="folder_name" id="folderSelect"></select>
+        </label>
+        <div class="two-col-tight">
+          <label class="field">
+            <span>Slug Proyek (opsional)</span>
+            <input name="slug" type="text" placeholder="otomatis dari nama folder">
+          </label>
+          <label class="field">
+            <span>Harga Tampil (opsional)</span>
+            <input name="price_display" type="text" placeholder="Rp129.000">
+          </label>
+        </div>
+        <label class="field">
+          <span>Override Link Shopee (opsional)</span>
+          <input name="shopee_url" type="url" placeholder="kosongkan jika sudah ada di deskripsi.txt">
+        </label>
+        <label class="checkbox-field">
+          <input name="run_phase2" type="checkbox" checked>
+          <span>Langsung jalankan Phase 2 sampai SCRIPT_APPROVAL</span>
+        </label>
+        <div class="modal-actions">
+          <button class="btn btn-primary" type="submit">Ingest Folder Produk</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

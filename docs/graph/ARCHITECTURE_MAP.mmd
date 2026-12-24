@@ -60,6 +60,8 @@ flowchart TD
     shopee_studio_video_editor["shopee_studio.video.editor"]
     shopee_studio_video_hyperframes_composer["shopee_studio.video.hyperframes_composer"]
     shopee_studio_video_slideshow["shopee_studio.video.slideshow"]
+    shopee_studio_web["shopee_studio.web"]
+    shopee_studio_web_app["shopee_studio.web.app"]
     shopee_studio_workflow["shopee_studio.workflow"]
     shopee_studio_workflow_engine["shopee_studio.workflow.engine"]
     shopee_studio___main__ --> shopee_studio_cli
@@ -187,6 +189,7 @@ flowchart TD
     shopee_studio_cli --> shopee_studio_skills_marketing
     shopee_studio_cli --> shopee_studio_video_slideshow
     shopee_studio_cli --> shopee_studio_workflow_engine
+    shopee_studio_cli --> shopee_studio_web_app
     shopee_studio_footage --> shopee_studio_footage_analyzer
     shopee_studio_footage --> shopee_studio_footage_director
     shopee_studio_footage_analyzer --> shopee_studio_models_common
@@ -290,6 +293,24 @@ flowchart TD
     shopee_studio_video_hyperframes_composer --> shopee_studio_models_script
     shopee_studio_video_slideshow --> shopee_studio_audio_processor
     shopee_studio_video_slideshow --> shopee_studio_video_editor
+    shopee_studio_web --> shopee_studio_web_app
+    shopee_studio_web_app --> shopee_studio_agents_master_orchestrator
+    shopee_studio_web_app --> shopee_studio_agents_quality_assurance
+    shopee_studio_web_app --> shopee_studio_agents_registry
+    shopee_studio_web_app --> shopee_studio_env
+    shopee_studio_web_app --> shopee_studio_ingest_folder
+    shopee_studio_web_app --> shopee_studio_models_common
+    shopee_studio_web_app --> shopee_studio_models_footage
+    shopee_studio_web_app --> shopee_studio_models_product
+    shopee_studio_web_app --> shopee_studio_models_production
+    shopee_studio_web_app --> shopee_studio_models_workflow
+    shopee_studio_web_app --> shopee_studio_pipeline_phase2
+    shopee_studio_web_app --> shopee_studio_pipeline_phase7
+    shopee_studio_web_app --> shopee_studio_providers_media
+    shopee_studio_web_app --> shopee_studio_routing_router
+    shopee_studio_web_app --> shopee_studio_skills_marketing
+    shopee_studio_web_app --> shopee_studio_video_slideshow
+    shopee_studio_web_app --> shopee_studio_workflow_engine
     shopee_studio_workflow --> shopee_studio_workflow_engine
     shopee_studio_workflow_engine --> shopee_studio_models_common
     shopee_studio_workflow_engine --> shopee_studio_models_production

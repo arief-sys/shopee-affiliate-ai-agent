@@ -22,7 +22,26 @@ QUALITY CONTROL -> HUMAN APPROVAL -> EXPORT READY (1080x1920 H.264/AAC MP4)
 
 ---
 
-## Quickstart (Windows PowerShell)
+## Quickstart — Web Studio (`http://localhost:3100`)
+
+```powershell
+# Launch with one command (or double-click start_studio.bat)
+.\start_studio.ps1
+
+# Or start directly via CLI
+$env:PYTHONPATH = "src"; python -m shopee_studio serve --host 127.0.0.1 --port 3100
+```
+
+Then open **http://localhost:3100** in your browser to:
+- Upload product photos, raw footage, descriptions, specs, and Shopee links (or ingest existing folders from `W:\shopee\products\`).
+- Monitor the 16-stage state machine and approve `SCRIPT_APPROVAL`, `STORYBOARD_APPROVAL`, and `FINAL_APPROVAL`.
+- Run/resume `MasterOrchestratorAgent` (`Run E2E`) and render HD `1080x1920` photo-to-motion slideshows.
+- Preview & download final MP4s, `voiceover.wav`, `captions.ass`, contact sheets, QA scorecards, and platform-specific captions.
+- Inspect all 12 agents, 14 providers, `ModelRouter` substitutions, and local AST knowledge graph health.
+
+---
+
+## Quickstart — CLI (Windows PowerShell)
 
 ```powershell
 # 1. Run environment audit (safe, read-only; never prints secret values)
