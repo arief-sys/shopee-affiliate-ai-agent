@@ -51,7 +51,8 @@
 | `annotated-types` | `0.8.0` | Installed and verified | Pydantic dep |
 | `cffi` / `pycparser` | `2.1.1` / `3.12` | Installed and verified | Native bindings |
 | `typing_extensions` / `typing-inspection` | `4.16.0` / `0.4.5` | Installed and verified | Typing support |
-| `google-genai` | Not installed | Available but not installed | Install `pip install -U google-genai` (`>=3.8.0`) in Phase 2/3 |
+| `google-genai` | `3.12.0` | **Installed and verified** | Official Google GenAI SDK (`from google import genai` OK; `GEMINI_API_KEY` masih perlu diisi di `W:\shopee\.env`) |
+| `python-dotenv` | `1.2.4` | **Installed and verified** | Safe local `.env` loader (`src/shopee_studio/env.py`) |
 | `pytest` | Not installed | Available but not installed | Phase 1 tests use stdlib `unittest` |
 
 ---

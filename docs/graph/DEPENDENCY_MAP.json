@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-24T15:23:29.397541+00:00",
+  "generated_at": "2026-12-24T15:39:20.950755+00:00",
   "generator": "shopee_studio.graph.builder (local AST companion to Graphify)",
   "summary": {
-    "python_modules": 60,
-    "extracted_import_edges": 206,
+    "python_modules": 61,
+    "extracted_import_edges": 209,
     "agents": 12,
     "providers": 14,
     "workflow_stages": 16,
@@ -38,6 +38,7 @@
       "shopee_studio.captions",
       "shopee_studio.captions.generator",
       "shopee_studio.cli",
+      "shopee_studio.env",
       "shopee_studio.footage",
       "shopee_studio.footage.analyzer",
       "shopee_studio.footage.director",
@@ -886,6 +887,12 @@
       },
       {
         "source": "shopee_studio.cli",
+        "target": "shopee_studio.env",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.cli",
         "target": "shopee_studio.footage.analyzer",
         "relation": "imports",
         "provenance": "EXTRACTED"
@@ -1061,6 +1068,12 @@
       {
         "source": "shopee_studio.llm",
         "target": "shopee_studio.llm.client",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.llm.client",
+        "target": "shopee_studio.env",
         "relation": "imports",
         "provenance": "EXTRACTED"
       },
@@ -1493,6 +1506,12 @@
       {
         "source": "shopee_studio.providers.video",
         "target": "shopee_studio.providers.base",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.providers.voice",
+        "target": "shopee_studio.env",
         "relation": "imports",
         "provenance": "EXTRACTED"
       },

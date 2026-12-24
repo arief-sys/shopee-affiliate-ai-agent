@@ -64,13 +64,13 @@ class ScriptwriterAgent(BaseAgent):
             (a for a in strategy.creative_angles if a.angle_id == brief.selected_angle_id),
             strategy.creative_angles[0],
         )
-        feat_1 = intel.features[0] if intel.features else prod.product_title
-        feat_2 = intel.features[1] if len(intel.features) > 1 else feat_1
+        feat_1 = (intel.features[0] if intel.features else prod.product_title).rstrip(".")
+        feat_2 = (intel.features[1] if len(intel.features) > 1 else feat_1).rstrip(".")
         offer_line_id = (
-            f" Penawaran tercatat saat ini: {prod.offers[0]}." if prod.offers else ""
+            f" Penawaran tercatat saat ini: {prod.offers[0].rstrip('.')}." if prod.offers else ""
         )
         offer_line_en = (
-            f" Currently listed offer: {prod.offers[0]}." if prod.offers else ""
+            f" Currently listed offer: {prod.offers[0].rstrip('.')}." if prod.offers else ""
         )
         price_line_id = (
             f" Harga tercatat saat ini {prod.price_display}." if prod.price_display else ""

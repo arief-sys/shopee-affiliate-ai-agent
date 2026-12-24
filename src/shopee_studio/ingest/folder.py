@@ -30,11 +30,23 @@ _SPEC_LABELS = [
 ]
 
 
-def _parse_deskripsi_txt(text: str) -> tuple[str, Dict[str, str], List[str], str]:
+def _parse_deskripsi_txt(text: str) -> tuple[str, Optional[str], Dict[str, str], List[str], str]:
     lines = [ln.strip() for ln in text.replace("\r\n", "\n").splitlines()]
     non_empty = [ln for ln in lines if ln]
     if not non_empty:
-        return "", {}, [], ""
+        return "", None, {}, [], ""
+
+    detected_url: Optional[str] = None
+    remaining: List[str] = []
+    for ln in non_empty:
+        m_url = re.match(r"^(?:link|url)\s*:\s*(https?://\S+?)[,;.\s]*$", ln, flags=re.IGNORECASE)
+        if m_url and detected_url is None:
+            detected_url = m_url.group(1).strip()
+            continue
+        remaining.append(ln)
+    non_empty = remaining
+    if not non_empty:
+        return "", detected_url, {}, [], ""
 
     title = non_empty[0]
     specs: Dict[str, str] = {}
@@ -89,7 +101,7 @@ def _parse_deskripsi_txt(text: str) -> tuple[str, Dict[str, str], List[str], str
 
     # Build concise description without duplicating non-sentence noise
     clean_desc = " ".join(desc_lines[:10])
-    return title, specs, offers, clean_desc
+    return title, detected_url, specs, offers, clean_desc
 
 
 def load_product_folder(
@@ -119,12 +131,13 @@ def load_product_folder(
             videos.append(str(entry))
 
     title = project_slug
+    detected_url: Optional[str] = None
     specs: Dict[str, str] = {}
     offers: List[str] = []
     description = ""
     desc_file = folder / "deskripsi.txt"
     if desc_file.is_file():
-        parsed_title, specs, offers, description = _parse_deskripsi_txt(
+        parsed_title, detected_url, specs, offers, description = _parse_deskripsi_txt(
             desc_file.read_text(encoding="utf-8", errors="replace")
         )
         if parsed_title:
@@ -133,7 +146,7 @@ def load_product_folder(
     return ProductInput(
         project_slug=project_slug,
         product_title=title,
-        shopee_url=shopee_url,
+        shopee_url=shopee_url or detected_url,
         description=description,
         specifications=specs,
         price_display=price_display,

@@ -11,7 +11,7 @@
 |---|---|---|---|---|
 | `canva` | 15 | `canva-agent-guide`, `canva-autofill`, `canva-brand-check`, `canva-bulk-create`, `canva-cli`, `canva-create-flyer`, `canva-design-feedback`, `canva-edit-design`, `canva-implement-feedback`, `canva-instagram-post`, `canva-product-ad`, `canva-resize-for-social-media`, `canva-social-media-campaign`, `canva-template-autofill-setup`, `canva-thumbnail-maker` | — | Installed but not verified |
 | `chrome-devtools-plugin` | 7 | `a11y-debugging`, `chrome-devtools`, `cookie-debugging`, `debug-optimize-lcp`, `inspect-in-devtools`, `memory-leak-debugging`, `troubleshooting` | — | Installed but not verified |
-| `elevenlabs` | 1 | `elevenlabs` | — | Installed but not verified |
+| `elevenlabs` | 1 | `elevenlabs` | — | Requires authentication (OAuth refresh token `invalid_grant`; reconnect di Plugins Manager) |
 | `figma` | 18 | `figma-3d-transforms`, `figma-code-connect`, `figma-code-workflows`, `figma-create-new-file`, `figma-design-to-code`, `figma-generate-design`, `figma-generate-diagram`, `figma-generate-library`, `figma-generative-plugins`, `figma-implement-motion`, `figma-shaders`, `figma-spec`, `figma-swiftui`, `figma-use`, `figma-use-figjam`, `figma-use-motion`, `figma-use-slides`, `figma-weave-workflows` | — | Installed but not verified |
 | `gcalendar` | 1 | `gcalendar` | — | Requires authentication (`google` OAuth not connected) |
 | `gdocs` | 1 | `gdocs` | — | Installed and verified (connected: `arief.study@gmail.com`) |
@@ -19,7 +19,7 @@
 | `gemini-api` | 6 | `gemini-api-cli`, `gemini-api-dev`, `gemini-embeddings-rag`, `gemini-live-api-dev`, `gemini-omni-flash-api`, `genie-4-live-world` | — | Installed and verified (docs MCP active; live API key not set) |
 | `google-antigravity-sdk` | 1 | `google-antigravity-sdk` | — | Installed but not verified |
 | `graphify` | 0 | *(none)* | `graphify.md` | Installed and verified (`arief-sys/shopee-affiliate-ai-agent` ter-index: `288` nodes, `769` edges, `15` communities) |
-| `kling-ai` | 3 | `kling-ai`, `kling-ai-generate-image`, `kling-ai-generate-video` | — | Installed but not verified (live `who_am_i` not yet probed; paid credits required) |
+| `kling-ai` | 3 | `kling-ai`, `kling-ai-generate-image`, `kling-ai-generate-video` | — | Installed and verified (`who_am_i` sukses, `mcpVersion 1.3.6`; kredit berbayar berlaku) |
 | `superpowers` | 15 | `brainstorming`, `diagnosing-superpowers`, `dispatching-parallel-agents`, `executing-plans`, `finishing-a-development-branch`, `receiving-code-review`, `requesting-code-review`, `subagent-driven-development`, `systematic-debugging`, `test-driven-development`, `using-git-worktrees`, `using-superpowers`, `verification-before-completion`, `writing-plans`, `writing-skills` | — | Installed and verified |
 
 ---

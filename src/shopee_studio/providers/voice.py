@@ -13,6 +13,7 @@ import urllib.request
 from pathlib import Path
 from typing import Optional
 
+from shopee_studio.env import load_studio_env
 from shopee_studio.models.audio import VoiceProfile
 from shopee_studio.models.common import IntegrationStatus
 from shopee_studio.providers.base import ProviderCapability, ProviderHealth, VoiceProvider
@@ -78,6 +79,7 @@ class GeminiTTSProvider(VoiceProvider):
         self.router = router or ModelRouter()
 
     def check_health(self) -> ProviderHealth:
+        load_studio_env()
         has_key = bool(os.environ.get("GEMINI_API_KEY"))
         has_sdk = _has_google_genai()
         if has_key and has_sdk:
@@ -173,6 +175,7 @@ class ElevenLabsProvider(VoiceProvider):
         )
 
     def check_health(self) -> ProviderHealth:
+        load_studio_env()
         if os.environ.get("ELEVENLABS_API_KEY"):
             return ProviderHealth(
                 provider_id=self.capability.provider_id,

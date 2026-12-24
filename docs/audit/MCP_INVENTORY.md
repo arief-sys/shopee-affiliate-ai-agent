@@ -13,9 +13,9 @@
 | `gemini-api_gemini-api-docs` | `2` (eager: `gemini_search_docs`, `gemini_get_doc`) | None (docs server) | Installed and verified | Actively queried during Phase 1 audit |
 | `flexclip` | `72` (lazy tools exposed in session) | Browser session login (`editor_status`) | Installed but not verified / Requires authentication | **Pre-existing installation detected.** Do NOT overwrite `mcp_config.json` |
 | `canva_canva` | `38` (lazy) | OAuth (plugin) | Installed but not verified | Useful for thumbnails, product ads, carousels |
-| `elevenlabs_elevenlabs` | `275` (lazy) | Hosted OAuth MCP (`https://api.elevenlabs.io/v1/mcp`) | Installed but not verified | Uses workspace credits; confirm auth before Phase 3 calls |
+| `elevenlabs_elevenlabs` | `275` (lazy) | Hosted OAuth MCP (`https://api.elevenlabs.io/v1/mcp`) | **Requires authentication** | Probe live gagal (`400 Bad Request: invalid_grant — Invalid refresh token`); hubungkan ulang OAuth di Plugins Manager |
 | `figma_figma` | `60` (lazy) | OAuth (plugin) | Installed but not verified | Useful for brand design systems & motion templates |
-| `kling-ai_kling-ai` | `19` (lazy) | Native Antigravity OAuth (`https://kling.ai/mcp/plugin`) | Requires authentication | Plugin explicitly reports waiting on sign-in; paid credits required |
+| `kling-ai_kling-ai` | `19` (lazy) | Native Antigravity OAuth (`https://kling.ai/mcp/plugin`) | **Installed and verified** | Probe live `who_am_i` berhasil (`mcpVersion 1.3.6`); model video/image/motion tersedia (kredit berbayar berlaku saat generate) |
 
 ---
 
@@ -26,7 +26,7 @@ Reported directly by `list_plugin_accounts`:
 | MCP Server | Plugin | State | Action Required |
 |---|---|---|---|
 | `graphify_graphify` | `graphify` | **Installed and verified (indexed)** | Workspace `arief-s-workspace-d4dc0a` (Free, owner). Repo `arief-sys/shopee-affiliate-ai-agent` (`a59c205a-bbc2-4def-b39e-9a89ff333730`) ter-index pada commit `af27f9b`: `288` nodes, `769` edges, `15` communities (`ready: true`). |
-| `kling-ai_kling-ai` | `kling-ai` | No longer reported waiting on sign-in (unprobed) | Run `who_am_i` / `query_membership_and_credits` before Phase 6 generation; paid credits required. |
+| `kling-ai_kling-ai` | `kling-ai` | **Installed and verified** | Probe live `who_am_i` sukses (`mcpVersion 1.3.6`); konfirmasi saldo kredit sebelum generate. |
 
 ---
 

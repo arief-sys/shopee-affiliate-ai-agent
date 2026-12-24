@@ -9,6 +9,7 @@ from typing import Any, Literal, Optional, Type, TypeVar
 
 from pydantic import BaseModel
 
+from shopee_studio.env import load_studio_env
 from shopee_studio.routing.router import ModelRouter, RoutingDecision
 
 T = TypeVar("T", bound=BaseModel)
@@ -31,6 +32,7 @@ def _has_google_genai_sdk() -> bool:
 
 
 def _has_gemini_api_key() -> bool:
+    load_studio_env()
     return bool(os.environ.get("GEMINI_API_KEY"))
 
 
@@ -38,6 +40,7 @@ class GeminiLLMClient:
     """Thin live adapter for Google Gemini Interactions API (`google-genai >= 3.8.0`)."""
 
     def __init__(self, router: ModelRouter | None = None) -> None:
+        load_studio_env()
         self.router = router or ModelRouter()
 
     @staticmethod

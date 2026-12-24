@@ -12,6 +12,7 @@ from shopee_studio.agents.registry import AgentRegistry
 from shopee_studio.agents.voice_production import load_voice_profiles
 from shopee_studio.audio.processor import analyze_audio_quality
 from shopee_studio.audit.inspector import inspect_environment
+from shopee_studio.env import load_studio_env
 from shopee_studio.footage.analyzer import classify_camera_angles, detect_scenes, probe_video_clip
 from shopee_studio.graph.builder import build_knowledge_graph
 from shopee_studio.ingest.folder import load_product_folder
@@ -389,6 +390,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: Optional[List[str]] = None) -> int:
+    load_studio_env()
     parser = build_parser()
     args = parser.parse_args(argv)
     return int(args.func(args))
