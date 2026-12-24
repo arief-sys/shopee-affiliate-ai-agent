@@ -1,6 +1,6 @@
 # ARCHITECTURE.md — Shopee Affiliate AI Studio
 
-> **Version:** 0.1.0 (Phase 1 Foundation)
+> **Version:** 1.0.0 (Phases 1–8 Complete)
 
 ---
 
@@ -8,18 +8,19 @@
 
 ```mermaid
 flowchart TD
-    Human["Human Operator (Product URL, Photos, Raw Footage, Specs)"] --> CLI["CLI / Antigravity Orchestrator"]
-    CLI --> Engine["ProductionWorkflowEngine (16-Stage State Machine)"]
-    Engine --> Agents["12 Specialized Agents (AgentRegistry)"]
+    Human["Human Operator (Product URL, Photos, Raw Footage, Specs)"] --> CLI["CLI (run-e2e, render-slideshow, plan-broll) / Antigravity Orchestrator"]
+    CLI --> MO["MasterOrchestratorAgent"]
+    MO --> Engine["ProductionWorkflowEngine (16-Stage State Machine)"]
+    Engine --> Agents["12 Specialized Agents (AgentRegistry — All Implemented)"]
     Engine --> Router["ModelRouter (config/models.json)"]
     Engine --> Providers["ProviderRegistry (config/providers.json)"]
 
     Agents --> Router
     Agents --> Providers
 
-    Providers --> Voice["VoiceProvider (Gemini TTS, ElevenLabs, VoiceStudio*)"]
-    Providers --> Video["VideoEngineProvider (FFmpeg, HyperFrames, OpenMotion, OpenMontage*)"]
-    Providers --> Media["MediaGenerationProvider (Omni 1.2, Kling, FlexClip, InVideo, HeyGen, Wan, Dreamina)"]
+    Providers --> Voice["VoiceProvider (Gemini TTS, ElevenLabs MCP*, VoiceStudio**)"]
+    Providers --> Video["VideoEngineProvider (FFmpeg 9.1, HD Photo Slideshow, HyperFrames, OpenMotion, OpenMontage**)"]
+    Providers --> Media["MediaProviderOrchestrator (Dreamina MCP*, Kling MCP*, Omni 1.2, FlexClip, InVideo, HeyGen, Wan)"]
 
     Engine --> State["Checkpoints & Versioned Artifacts (projects/<slug>/)"]
     Graph["Local AST Knowledge Graph Builder"] --> GraphDocs["docs/graph/* (Report, MMD, JSON)"]
@@ -105,14 +106,15 @@ stateDiagram-v2
 ```mermaid
 flowchart LR
     AGY["Google Antigravity Host"] --> DocsMCP["gemini-api_gemini-api-docs (Verified)"]
-    AGY --> FlexMCP["flexclip MCP (72 tools, login pending)"]
+    AGY --> ElevenMCP["elevenlabs_elevenlabs MCP (Verified, eleven_v4)"]
+    AGY --> KlingMCP["kling-ai_kling-ai MCP (Verified, Credits)"]
+    AGY --> DreamMCP["dreamina_dreamina MCP (Verified, Seedance/Veo/Wan)"]
+    AGY --> GraphMCP["graphify_graphify MCP (Verified, Indexed)"]
+    AGY --> FlexMCP["flexclip MCP (72 tools, EDITOR_NOT_CONNECTED)"]
     AGY --> CanvaMCP["canva_canva MCP (38 tools, OAuth)"]
-    AGY --> ElevenMCP["elevenlabs_elevenlabs MCP (275 tools, OAuth)"]
     AGY --> FigmaMCP["figma_figma MCP (60 tools, OAuth)"]
-    AGY --> KlingMCP["kling-ai_kling-ai MCP (19 tools, sign-in pending)"]
-    AGY --> GraphMCP["graphify_graphify MCP (sign-in pending)"]
-    AGY -.->|"Phase 5/6 Optional"| OpenMotionMCP["OpenMotion Streamable HTTP MCP"]
-    AGY -.->|"Phase 6 Optional"| InVideoMCP["InVideo Remote MCP"]
+    AGY -.->|"Optional"| OpenMotionMCP["OpenMotion Streamable HTTP MCP"]
+    AGY -.->|"Optional"| InVideoMCP["InVideo Remote MCP"]
 ```
 
 ---
@@ -147,16 +149,16 @@ flowchart TD
     VP --> EL["ElevenLabsProvider (OAuth MCP / API)"]
     VP --> VS["VoiceStudioProvider (AGPL-3.0 Isolated HTTP)"]
 
-    VE --> FFM["FFmpegEngine (9.1 Verified Local Binary)"]
+    VE --> FFM["FFmpegEngine (9.1 Verified + HD Photo Slideshow)"]
     VE --> HF["HyperFramesEngine (Apache-2.0 HTML-to-MP4)"]
     VE --> OM["OpenMotionEngine (Apache-2.0 MCP/Studio)"]
     VE --> OMT["OpenMontageEngine (AGPL-3.0 Isolated Subprocess)"]
 
+    MP --> DR["DreaminaProvider (OAuth MCP Verified)"]
+    MP --> KL["KlingAIProvider (OAuth MCP Verified, Credits)"]
     MP --> GO["GeminiOmniProvider (gemini-omni-1.2-flash)"]
-    MP --> KL["KlingAIProvider (OAuth MCP, Credits)"]
-    MP --> FC["FlexClipProvider (Local MCP, Browser Auth)"]
+    MP --> FC["FlexClipProvider (Local MCP, EDITOR_NOT_CONNECTED)"]
     MP --> IV["InVideoProvider (Remote MCP)"]
     MP --> HG["HeyGenProvider (REST v3 / MCP)"]
     MP --> WN["WanProvider (DashScope REST)"]
-    MP --> DR["DreaminaProvider (Optional Bridge)"]
 ```

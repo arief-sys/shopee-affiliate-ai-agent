@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-24T16:12:06.336495+00:00",
+  "generated_at": "2026-12-24T16:21:58.812777+00:00",
   "generator": "shopee_studio.graph.builder (local AST companion to Graphify)",
   "summary": {
-    "python_modules": 62,
-    "extracted_import_edges": 217,
+    "python_modules": 63,
+    "extracted_import_edges": 232,
     "agents": 12,
     "providers": 14,
     "workflow_stages": 16,
@@ -23,6 +23,7 @@
       "shopee_studio.agents.creative_director",
       "shopee_studio.agents.footage_intelligence",
       "shopee_studio.agents.marketing_research",
+      "shopee_studio.agents.master_orchestrator",
       "shopee_studio.agents.product_intelligence",
       "shopee_studio.agents.quality_assurance",
       "shopee_studio.agents.registry",
@@ -390,6 +391,12 @@
       },
       {
         "source": "shopee_studio.agents",
+        "target": "shopee_studio.agents.master_orchestrator",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.agents",
         "target": "shopee_studio.agents.product_intelligence",
         "relation": "imports",
         "provenance": "EXTRACTED"
@@ -565,6 +572,84 @@
       {
         "source": "shopee_studio.agents.marketing_research",
         "target": "shopee_studio.skills.marketing",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.agents.master_orchestrator",
+        "target": "shopee_studio.agents.base",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.agents.master_orchestrator",
+        "target": "shopee_studio.agents.registry",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.agents.master_orchestrator",
+        "target": "shopee_studio.ingest.folder",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.agents.master_orchestrator",
+        "target": "shopee_studio.models.common",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.agents.master_orchestrator",
+        "target": "shopee_studio.models.product",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.agents.master_orchestrator",
+        "target": "shopee_studio.models.workflow",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.agents.master_orchestrator",
+        "target": "shopee_studio.pipeline.phase2",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.agents.master_orchestrator",
+        "target": "shopee_studio.pipeline.phase3",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.agents.master_orchestrator",
+        "target": "shopee_studio.pipeline.phase4",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.agents.master_orchestrator",
+        "target": "shopee_studio.pipeline.phase5",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.agents.master_orchestrator",
+        "target": "shopee_studio.pipeline.phase7",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.agents.master_orchestrator",
+        "target": "shopee_studio.video.slideshow",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.agents.master_orchestrator",
+        "target": "shopee_studio.workflow.engine",
         "relation": "imports",
         "provenance": "EXTRACTED"
       },
@@ -859,6 +944,12 @@
       {
         "source": "shopee_studio.captions.generator",
         "target": "shopee_studio.models.script",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.cli",
+        "target": "shopee_studio.agents.master_orchestrator",
         "relation": "imports",
         "provenance": "EXTRACTED"
       },

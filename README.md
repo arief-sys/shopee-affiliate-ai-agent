@@ -63,7 +63,10 @@ $env:PYTHONPATH = "src"; python -m shopee_studio render-slideshow my-item --widt
 # 10. Plan optional synthetic B-roll with fallback & approval gates
 $env:PYTHONPATH = "src"; python -m shopee_studio plan-broll my-item --prompt "Misty outdoor trail B-roll" --provider invideo --spend-approved
 
-# 11. Run full test suite
+# 11. Run resumable MasterOrchestratorAgent end-to-end (pauses at every human approval gate)
+$env:PYTHONPATH = "src"; python -m shopee_studio run-e2e my-item --folder W:\shopee\products\my-item --with-slideshow
+
+# 12. Run full test suite
 $env:PYTHONPATH = "src"; python -m unittest discover -s tests -v
 ```
 

@@ -7,6 +7,7 @@ flowchart TD
     shopee_studio_agents_creative_director["shopee_studio.agents.creative_director"]
     shopee_studio_agents_footage_intelligence["shopee_studio.agents.footage_intelligence"]
     shopee_studio_agents_marketing_research["shopee_studio.agents.marketing_research"]
+    shopee_studio_agents_master_orchestrator["shopee_studio.agents.master_orchestrator"]
     shopee_studio_agents_product_intelligence["shopee_studio.agents.product_intelligence"]
     shopee_studio_agents_quality_assurance["shopee_studio.agents.quality_assurance"]
     shopee_studio_agents_registry["shopee_studio.agents.registry"]
@@ -67,6 +68,7 @@ flowchart TD
     shopee_studio_agents --> shopee_studio_agents_creative_director
     shopee_studio_agents --> shopee_studio_agents_footage_intelligence
     shopee_studio_agents --> shopee_studio_agents_marketing_research
+    shopee_studio_agents --> shopee_studio_agents_master_orchestrator
     shopee_studio_agents --> shopee_studio_agents_product_intelligence
     shopee_studio_agents --> shopee_studio_agents_quality_assurance
     shopee_studio_agents --> shopee_studio_agents_registry
@@ -97,6 +99,19 @@ flowchart TD
     shopee_studio_agents_marketing_research --> shopee_studio_llm_client
     shopee_studio_agents_marketing_research --> shopee_studio_models_product
     shopee_studio_agents_marketing_research --> shopee_studio_skills_marketing
+    shopee_studio_agents_master_orchestrator --> shopee_studio_agents_base
+    shopee_studio_agents_master_orchestrator --> shopee_studio_agents_registry
+    shopee_studio_agents_master_orchestrator --> shopee_studio_ingest_folder
+    shopee_studio_agents_master_orchestrator --> shopee_studio_models_common
+    shopee_studio_agents_master_orchestrator --> shopee_studio_models_product
+    shopee_studio_agents_master_orchestrator --> shopee_studio_models_workflow
+    shopee_studio_agents_master_orchestrator --> shopee_studio_pipeline_phase2
+    shopee_studio_agents_master_orchestrator --> shopee_studio_pipeline_phase3
+    shopee_studio_agents_master_orchestrator --> shopee_studio_pipeline_phase4
+    shopee_studio_agents_master_orchestrator --> shopee_studio_pipeline_phase5
+    shopee_studio_agents_master_orchestrator --> shopee_studio_pipeline_phase7
+    shopee_studio_agents_master_orchestrator --> shopee_studio_video_slideshow
+    shopee_studio_agents_master_orchestrator --> shopee_studio_workflow_engine
     shopee_studio_agents_product_intelligence --> shopee_studio_agents_base
     shopee_studio_agents_product_intelligence --> shopee_studio_agents_registry
     shopee_studio_agents_product_intelligence --> shopee_studio_llm_client
@@ -146,6 +161,7 @@ flowchart TD
     shopee_studio_captions_generator --> shopee_studio_models_audio
     shopee_studio_captions_generator --> shopee_studio_models_production
     shopee_studio_captions_generator --> shopee_studio_models_script
+    shopee_studio_cli --> shopee_studio_agents_master_orchestrator
     shopee_studio_cli --> shopee_studio_agents_quality_assurance
     shopee_studio_cli --> shopee_studio_agents_registry
     shopee_studio_cli --> shopee_studio_agents_voice_production

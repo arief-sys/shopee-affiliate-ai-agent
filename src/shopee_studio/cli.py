@@ -8,6 +8,10 @@ import sys
 from pathlib import Path
 from typing import List, Optional
 
+from shopee_studio.agents.master_orchestrator import (
+    MasterOrchestratorAgent,
+    MasterOrchestratorInput,
+)
 from shopee_studio.agents.quality_assurance import QualityAssuranceAgent, QualityAssuranceInput
 from shopee_studio.agents.registry import AgentRegistry
 from shopee_studio.agents.voice_production import load_voice_profiles
@@ -382,6 +386,26 @@ def _cmd_plan_broll(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_run_e2e(args: argparse.Namespace) -> int:
+    result = MasterOrchestratorAgent().run(
+        MasterOrchestratorInput(
+            project_slug=args.slug,
+            folder_path=args.folder,
+            llm_mode=args.mode,
+            voice_profile_id=args.voice_profile,
+            voice_mode=args.voice_mode,
+            width=args.width,
+            height=args.height,
+            fps=args.fps,
+            render_slideshow=args.with_slideshow,
+            force=args.force,
+            projects_root=args.projects_root,
+        )
+    )
+    print(result.model_dump_json(indent=2))
+    return 0
+
+
 def _cmd_status(args: argparse.Namespace) -> int:
     engine = ProductionWorkflowEngine()
     state = engine.load_state(args.slug)
@@ -550,6 +574,27 @@ def build_parser() -> argparse.ArgumentParser:
     p_broll.add_argument("--storyboard-approved", action="store_true")
     p_broll.add_argument("--projects-root", default=None)
     p_broll.set_defaults(func=_cmd_plan_broll)
+
+    p_e2e = sub.add_parser(
+        "run-e2e",
+        help="Run resumable MasterOrchestratorAgent across phases, pausing at human approval gates",
+    )
+    p_e2e.add_argument("slug", help="Project slug")
+    p_e2e.add_argument("--folder", default=None, help="Product folder path for initial ingestion")
+    p_e2e.add_argument("--mode", default="auto", choices=["auto", "offline", "gemini"])
+    p_e2e.add_argument("--voice-profile", default="id_warm_narrator")
+    p_e2e.add_argument(
+        "--voice-mode",
+        default="auto",
+        choices=["auto", "gemini", "elevenlabs", "voicestudio", "offline_draft"],
+    )
+    p_e2e.add_argument("--width", type=int, default=1080)
+    p_e2e.add_argument("--height", type=int, default=1920)
+    p_e2e.add_argument("--fps", type=int, default=30)
+    p_e2e.add_argument("--with-slideshow", action="store_true")
+    p_e2e.add_argument("--force", action="store_true")
+    p_e2e.add_argument("--projects-root", default=None)
+    p_e2e.set_defaults(func=_cmd_run_e2e)
 
     p_status = sub.add_parser("status", help="Show workflow status for an existing project")
     p_status.add_argument("slug", help="Project slug")

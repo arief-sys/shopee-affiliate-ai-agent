@@ -7,6 +7,11 @@ from shopee_studio.agents.footage_intelligence import (
     FootageIntelligenceOutput,
 )
 from shopee_studio.agents.marketing_research import MarketingResearchAgent, MarketingResearchInput
+from shopee_studio.agents.master_orchestrator import (
+    MasterOrchestratorAgent,
+    MasterOrchestratorInput,
+    MasterOrchestratorOutput,
+)
 from shopee_studio.agents.product_intelligence import ProductIntelligenceAgent
 from shopee_studio.agents.quality_assurance import (
     QualityAssuranceAgent,
@@ -49,6 +54,9 @@ __all__ = [
     "FootageIntelligenceOutput",
     "MarketingResearchAgent",
     "MarketingResearchInput",
+    "MasterOrchestratorAgent",
+    "MasterOrchestratorInput",
+    "MasterOrchestratorOutput",
     "ProductIntelligenceAgent",
     "QualityAssuranceAgent",
     "QualityAssuranceInput",

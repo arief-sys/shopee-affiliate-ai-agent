@@ -198,6 +198,12 @@ class Phase7Pipeline:
             "contact_sheet": str(artifacts_dir / "footage" / "CONTACT_SHEET.JPG"),
             "shot_selection": str(artifacts_dir / "footage" / "SHOT_SELECTION.JSON"),
         }
+        slideshow_mp4 = artifacts_dir / "render" / "final_slideshow_hd_1080x1920.mp4"
+        if slideshow_mp4.is_file():
+            bundle_map["final_slideshow_hd_mp4"] = str(slideshow_mp4)
+        slideshow_qa = artifacts_dir / "qa_slideshow" / "quality_report.json"
+        if slideshow_qa.is_file():
+            bundle_map["slideshow_quality_report"] = str(slideshow_qa)
 
         exports_dir = artifacts_dir / "exports"
         exports_dir.mkdir(parents=True, exist_ok=True)
