@@ -9,6 +9,12 @@ from shopee_studio.agents.marketing_research import MarketingResearchAgent, Mark
 from shopee_studio.agents.product_intelligence import ProductIntelligenceAgent
 from shopee_studio.agents.registry import AGENT_CONTRACTS, AgentRegistry
 from shopee_studio.agents.scriptwriter import ScriptwriterAgent, ScriptwriterInput
+from shopee_studio.agents.video_editor import VideoEditorAgent, VideoEditorInput, VideoEditorOutput
+from shopee_studio.agents.visual_production import (
+    VisualProductionAgent,
+    VisualProductionInput,
+    VisualProductionOutput,
+)
 from shopee_studio.agents.voice_production import (
     VoiceProductionAgent,
     VoiceProductionInput,
@@ -32,6 +38,12 @@ __all__ = [
     "ProductIntelligenceAgent",
     "ScriptwriterAgent",
     "ScriptwriterInput",
+    "VideoEditorAgent",
+    "VideoEditorInput",
+    "VideoEditorOutput",
+    "VisualProductionAgent",
+    "VisualProductionInput",
+    "VisualProductionOutput",
     "VoiceProductionAgent",
     "VoiceProductionInput",
     "VoiceProductionOutput",

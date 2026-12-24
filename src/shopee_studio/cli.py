@@ -20,6 +20,7 @@ from shopee_studio.models.workflow import WorkflowStage
 from shopee_studio.pipeline.phase2 import Phase2Pipeline
 from shopee_studio.pipeline.phase3 import Phase3Pipeline
 from shopee_studio.pipeline.phase4 import Phase4Pipeline
+from shopee_studio.pipeline.phase5 import Phase5Pipeline
 from shopee_studio.providers.voice import (
     ElevenLabsProvider,
     GeminiTTSProvider,
@@ -179,6 +180,28 @@ def _cmd_analyze_footage(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_prepare_storyboard(args: argparse.Namespace) -> int:
+    projects_root = Path(args.projects_root) if args.projects_root else None
+    res = Phase5Pipeline(projects_root=projects_root).prepare_storyboard(
+        args.slug, force=args.force
+    )
+    print(res.model_dump_json(indent=2))
+    return 0
+
+
+def _cmd_edit_video(args: argparse.Namespace) -> int:
+    projects_root = Path(args.projects_root) if args.projects_root else None
+    res = Phase5Pipeline(projects_root=projects_root).edit_video(
+        args.slug,
+        width=args.width,
+        height=args.height,
+        fps=args.fps,
+        force=args.force,
+    )
+    print(res.model_dump_json(indent=2))
+    return 0
+
+
 def _cmd_status(args: argparse.Namespace) -> int:
     engine = ProductionWorkflowEngine()
     state = engine.load_state(args.slug)
@@ -277,6 +300,21 @@ def build_parser() -> argparse.ArgumentParser:
     p_p4.add_argument("--force", action="store_true")
     p_p4.add_argument("--projects-root", default=None)
     p_p4.set_defaults(func=_cmd_analyze_footage)
+
+    p_sb = sub.add_parser("prepare-storyboard", help="Run Visual Production and stop at STORYBOARD_APPROVAL")
+    p_sb.add_argument("slug", help="Project slug")
+    p_sb.add_argument("--force", action="store_true")
+    p_sb.add_argument("--projects-root", default=None)
+    p_sb.set_defaults(func=_cmd_prepare_storyboard)
+
+    p_ed = sub.add_parser("edit-video", help="Assemble multi-angle 1080x1920 MP4 after STORYBOARD_APPROVAL")
+    p_ed.add_argument("slug", help="Project slug")
+    p_ed.add_argument("--width", type=int, default=1080)
+    p_ed.add_argument("--height", type=int, default=1920)
+    p_ed.add_argument("--fps", type=int, default=30)
+    p_ed.add_argument("--force", action="store_true")
+    p_ed.add_argument("--projects-root", default=None)
+    p_ed.set_defaults(func=_cmd_edit_video)
 
     p_status = sub.add_parser("status", help="Show workflow status for an existing project")
     p_status.add_argument("slug", help="Project slug")
