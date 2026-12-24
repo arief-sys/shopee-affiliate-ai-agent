@@ -13,9 +13,10 @@
 | `gemini-api_gemini-api-docs` | `2` (eager: `gemini_search_docs`, `gemini_get_doc`) | None (docs server) | Installed and verified | Actively queried during Phase 1 audit |
 | `flexclip` | `72` (lazy tools exposed in session) | Browser session login (`editor_status`) | Installed but not verified / Requires authentication | **Pre-existing installation detected.** Do NOT overwrite `mcp_config.json` |
 | `canva_canva` | `38` (lazy) | OAuth (plugin) | Installed but not verified | Useful for thumbnails, product ads, carousels |
-| `elevenlabs_elevenlabs` | `275` (lazy) | Hosted OAuth MCP (`https://api.elevenlabs.io/v1/mcp`) | **Installed and verified** | OAuth terhubung; `creative_list_voices` (ID: *Lia*, *Dian*, *Tom*) & `account_get_usage` terverifikasi (Free tier 10.000 kredit/bulan; uji generasi sempat busy, `0` kredit terpakai) |
+| `elevenlabs_elevenlabs` | `275` (lazy) | Hosted OAuth MCP (`https://api.elevenlabs.io/v1/mcp`) | **Installed and verified** | OAuth terhubung; `creative_list_voices`, `account_get_usage`, dan live sintesis `eleven_v4` terverifikasi (Free tier: `655 / 10.000` kredit terpakai) |
 | `figma_figma` | `60` (lazy) | OAuth (plugin) | Installed but not verified | Useful for brand design systems & motion templates |
-| `kling-ai_kling-ai` | `19` (lazy) | Native Antigravity OAuth (`https://kling.ai/mcp/plugin`) | **Installed and verified** | Probe live `who_am_i` berhasil (`mcpVersion 1.3.6`); model video/image/motion tersedia (kredit berbayar berlaku saat generate) |
+| `kling-ai_kling-ai` | `19` (lazy) | Native Antigravity OAuth (`https://kling.ai/mcp/plugin`) | **Installed and verified** | Probe live `who_am_i` (`mcpVersion 1.3.6`) & `query_membership_and_credits` berhasil (`66.0` kredit tersedia, tipe `NORMAL`) |
+| `dreamina_dreamina` | `18` (lazy) | Official OAuth 2.1 MCP (`https://www.dreamina.com/mcp`) | **Installed and verified** | Probe live `list_models` berhasil (`status: ok`); tersedia Seedance 2.6, Veo 3.1, Wan 3.0, dll. |
 
 ---
 
@@ -39,7 +40,7 @@ The requested command `npx -y @flexclip/mcp@latest install` was **NOT re-execute
 - Active MCP config exists: `C:\Users\arief\.gemini\config\mcp_config.json` (preserved untouched)
 - Discovered schemas: `C:\Users\arief\.gemini\antigravity\mcp\flexclip\` (`72` JSON schema files, including `editor_status.json`)
 - PowerShell note: `npx.ps1` works under current `RemoteSigned` policy; `npx.cmd` is available as fallback if execution policy is restricted.
-- **Verification still pending:** Live `editor_status` call & browser sign-in check in Phase 6 (do NOT claim connected or logged in until verified).
+- **Live probe result (Phase 6):** `editor_status` reached the MCP server and returned `EDITOR_NOT_CONNECTED` (editor opened in default browser but did not connect yet). Classified honestly as **Installed but not verified** until browser tab/permission prompt or dedicated browser window connects.
 
 ---
 
@@ -51,5 +52,5 @@ The requested command `npx -y @flexclip/mcp@latest install` was **NOT re-execute
 | `InVideo` | Official Remote MCP (`https://mcp.invideo.io/mcp`) / Marketplace plugin `antigravity-plugins-partners/plugin/invideo` | OAuth + paid plan | Available but not installed | Optional timeline video editing & script-to-video (Phase 6) |
 | `HeyGen` | REST API v3 + Remote MCP servers (third-party bridges) | API key / OAuth + paid credits | Available but not installed | Optional avatar / presenter videos (Phase 6) |
 | `debpalash/VoiceStudio` | Local HTTP / WebSocket / CLI / MCP | Local (AGPL-3.0) | Available but not installed | Optional offline TTS/ASR, isolated out-of-process (Phase 3) |
-| `Dreamina` (ByteDance / CapCut) | Third-party/unofficial CLI & MCP bridges | Account / paid credits | Available but not installed | Lower-priority optional video/image generator (Phase 6) |
+| `Dreamina` (ByteDance / CapCut) | Official remote MCP (`https://www.dreamina.com/mcp`) | OAuth 2.1 + credits | **Installed and verified** | Optional T2V/I2V B-roll (`Seedance 2.6`, `Veo 3.1`, `Wan 3.0`) |
 | `Alibaba Wan` | DashScope REST API (no official Antigravity MCP verified) | `DASHSCOPE_API_KEY` + paid billing | Available but not installed | Optional T2V/I2V API adapter (Phase 6) |

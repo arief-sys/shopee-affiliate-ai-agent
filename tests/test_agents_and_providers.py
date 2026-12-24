@@ -32,9 +32,21 @@ class TestAgentsAndProviders(unittest.TestCase):
         self.assertEqual(health.status, IntegrationStatus.INSTALLED_AND_VERIFIED)
         self.assertTrue(health.ready)
 
+    def test_verified_mcp_providers_status(self):
+        registry = ProviderRegistry()
+        for provider_id in ("dreamina", "kling_ai", "elevenlabs"):
+            health = registry.get(provider_id).check_health()
+            self.assertEqual(
+                health.status,
+                IntegrationStatus.INSTALLED_AND_VERIFIED,
+                f"{provider_id} should reflect verified OAuth MCP status",
+            )
+        self.assertTrue(registry.get("dreamina").check_health().ready)
+        self.assertTrue(registry.get("kling_ai").check_health().ready)
+
     def test_unverified_providers_do_not_claim_ready(self):
         registry = ProviderRegistry()
-        for provider_id in ("kling_ai", "flexclip", "elevenlabs", "voicestudio", "invideo", "heygen", "wan", "dreamina"):
+        for provider_id in ("flexclip", "voicestudio", "invideo", "heygen", "wan"):
             health = registry.get(provider_id).check_health()
             self.assertFalse(health.ready, f"{provider_id} must not claim ready without live verification")
 

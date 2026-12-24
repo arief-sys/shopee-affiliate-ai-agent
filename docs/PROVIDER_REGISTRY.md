@@ -7,7 +7,7 @@ Programmatic source of truth: [`config/providers.json`](../config/providers.json
 | Provider ID | Adapter Class | License | Commercial Safe? | Isolation | Status |
 |---|---|---|---|---|---|
 | `gemini_tts` | `GeminiTTSProvider` | Proprietary API | Yes (per Google ToS) | API | Requires authentication (`GEMINI_API_KEY`) |
-| `elevenlabs` | `ElevenLabsProvider` | Proprietary SaaS | Yes (per plan) | Hosted OAuth MCP | Installed but not verified |
+| `elevenlabs` | `ElevenLabsProvider` | Proprietary SaaS | Yes (per plan) | Hosted OAuth MCP | **Installed and verified** (`eleven_v4` synthesis tested) |
 | `voicestudio` | `VoiceStudioProvider` | **AGPL-3.0** (+ weights) | Verify each model weight | **Out-of-process HTTP/CLI** | Available but not installed |
 
 ## Video & Motion Engines
@@ -24,9 +24,9 @@ Programmatic source of truth: [`config/providers.json`](../config/providers.json
 | Provider ID | Adapter Class | License / Type | Auth | Role | Status |
 |---|---|---|---|---|---|
 | `gemini_omni` | `GeminiOmniProvider` | Proprietary API | `GEMINI_API_KEY` | Optional B-roll / I2V / transitions (`gemini-omni-1.2-flash`) | Requires paid API access |
-| `kling_ai` | `KlingAIProvider` | Proprietary SaaS | Native OAuth MCP | Optional B-roll / motion control | Requires authentication |
-| `flexclip` | `FlexClipProvider` | Proprietary SaaS | Local MCP + browser login | Optional editable cloud video project | Installed but not verified |
+| `kling_ai` | `KlingAIProvider` | Proprietary SaaS | Native OAuth MCP | Optional B-roll / motion control (credits required) | **Installed and verified** |
+| `flexclip` | `FlexClipProvider` | Proprietary SaaS | Local MCP + browser login | Optional editable cloud video project (`editor_status` → `EDITOR_NOT_CONNECTED`) | Installed but not verified |
 | `invideo` | `InVideoProvider` | Proprietary SaaS | Remote MCP OAuth | Optional script-to-timeline editor | Available but not installed |
 | `heygen` | `HeyGenProvider` | Proprietary SaaS | REST v3 / Remote MCP | Optional presenter/avatar clips | Available but not installed |
 | `wan` | `WanProvider` | Open weights / DashScope | `DASHSCOPE_API_KEY` | Optional T2V/I2V API adapter | Available but not installed |
-| `dreamina` | `DreaminaProvider` | Proprietary (ByteDance) | Third-party bridge | Low-priority optional B-roll | Available but not installed |
+| `dreamina` | `DreaminaProvider` | Proprietary SaaS | Official OAuth MCP (`dreamina_dreamina`) | Optional B-roll & T2V/I2V (`Seedance 2.6`, `Veo 3.1`, `Wan 3.0`) | **Installed and verified** |

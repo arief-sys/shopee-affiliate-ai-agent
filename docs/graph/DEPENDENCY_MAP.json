@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-24T16:01:42.879547+00:00",
+  "generated_at": "2026-12-24T16:12:06.336495+00:00",
   "generator": "shopee_studio.graph.builder (local AST companion to Graphify)",
   "summary": {
-    "python_modules": 61,
-    "extracted_import_edges": 209,
+    "python_modules": 62,
+    "extracted_import_edges": 217,
     "agents": 12,
     "providers": 14,
     "workflow_stages": 16,
@@ -74,6 +74,7 @@
       "shopee_studio.video",
       "shopee_studio.video.editor",
       "shopee_studio.video.hyperframes_composer",
+      "shopee_studio.video.slideshow",
       "shopee_studio.workflow",
       "shopee_studio.workflow.engine"
     ],
@@ -218,7 +219,7 @@
         "license": "Proprietary SaaS",
         "isolated_out_of_process": false,
         "mcp_server": "elevenlabs_elevenlabs",
-        "status": "Installed but not verified",
+        "status": "Installed and verified",
         "provenance": "EXTRACTED"
       },
       {
@@ -281,7 +282,7 @@
         "license": "Proprietary SaaS",
         "isolated_out_of_process": false,
         "mcp_server": "kling-ai_kling-ai",
-        "status": "Requires authentication",
+        "status": "Installed and verified",
         "provenance": "EXTRACTED"
       },
       {
@@ -324,9 +325,9 @@
         "id": "dreamina",
         "type": "provider_media_generation",
         "license": "Proprietary SaaS",
-        "isolated_out_of_process": true,
-        "mcp_server": null,
-        "status": "Available but not installed",
+        "isolated_out_of_process": false,
+        "mcp_server": "dreamina_dreamina",
+        "status": "Installed and verified",
         "provenance": "EXTRACTED"
       }
     ],
@@ -863,6 +864,12 @@
       },
       {
         "source": "shopee_studio.cli",
+        "target": "shopee_studio.agents.quality_assurance",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.cli",
         "target": "shopee_studio.agents.registry",
         "relation": "imports",
         "provenance": "EXTRACTED"
@@ -917,7 +924,19 @@
       },
       {
         "source": "shopee_studio.cli",
+        "target": "shopee_studio.models.footage",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.cli",
         "target": "shopee_studio.models.product",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.cli",
+        "target": "shopee_studio.models.production",
         "relation": "imports",
         "provenance": "EXTRACTED"
       },
@@ -959,6 +978,12 @@
       },
       {
         "source": "shopee_studio.cli",
+        "target": "shopee_studio.providers.media",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.cli",
         "target": "shopee_studio.providers.voice",
         "relation": "imports",
         "provenance": "EXTRACTED"
@@ -972,6 +997,12 @@
       {
         "source": "shopee_studio.cli",
         "target": "shopee_studio.skills.marketing",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.cli",
+        "target": "shopee_studio.video.slideshow",
         "relation": "imports",
         "provenance": "EXTRACTED"
       },
@@ -1564,6 +1595,12 @@
         "provenance": "EXTRACTED"
       },
       {
+        "source": "shopee_studio.video",
+        "target": "shopee_studio.video.slideshow",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
         "source": "shopee_studio.video.editor",
         "target": "shopee_studio.models.footage",
         "relation": "imports",
@@ -1578,6 +1615,18 @@
       {
         "source": "shopee_studio.video.hyperframes_composer",
         "target": "shopee_studio.models.script",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.video.slideshow",
+        "target": "shopee_studio.audio.processor",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.video.slideshow",
+        "target": "shopee_studio.video.editor",
         "relation": "imports",
         "provenance": "EXTRACTED"
       },

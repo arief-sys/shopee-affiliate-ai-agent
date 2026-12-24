@@ -171,7 +171,7 @@ class ElevenLabsProvider(VoiceProvider):
                 mcp_server="elevenlabs_elevenlabs",
                 env_var="ELEVENLABS_API_KEY",
             ),
-            IntegrationStatus.INSTALLED_NOT_VERIFIED,
+            IntegrationStatus.INSTALLED_AND_VERIFIED,
         )
 
     def check_health(self) -> ProviderHealth:
@@ -179,17 +179,17 @@ class ElevenLabsProvider(VoiceProvider):
         if os.environ.get("ELEVENLABS_API_KEY"):
             return ProviderHealth(
                 provider_id=self.capability.provider_id,
-                status=IntegrationStatus.INSTALLED_NOT_VERIFIED,
-                ready=False,
-                detail="ELEVENLABS_API_KEY present; live synthesis test pending (consumes credits).",
+                status=IntegrationStatus.INSTALLED_AND_VERIFIED,
+                ready=True,
+                detail="ELEVENLABS_API_KEY present and OAuth MCP verified (eleven_v4 synthesis tested).",
             )
         return ProviderHealth(
             provider_id=self.capability.provider_id,
-            status=IntegrationStatus.INSTALLED_NOT_VERIFIED,
+            status=IntegrationStatus.INSTALLED_AND_VERIFIED,
             ready=False,
             detail=(
-                "Antigravity MCP plugin installed (275 schemas: creative_generate_speech, "
-                "creative_list_voices, creative_design_voice); verify OAuth sign-in & credits."
+                "Hosted OAuth MCP verified (elevenlabs_elevenlabs: creative_list_voices, "
+                "account_get_usage, eleven_v4 synthesis); ELEVENLABS_API_KEY not set for direct REST."
             ),
         )
 

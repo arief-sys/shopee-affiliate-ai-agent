@@ -24,8 +24,8 @@
       "languages": ["id", "en"],
       "isolated_out_of_process": false,
       "commercial_safe": true,
-      "status": "Installed but not verified",
-      "role": "High-expression commercial voiceovers & voice design"
+      "status": "Installed and verified",
+      "role": "High-expression commercial voiceovers & voice design (verified via OAuth MCP eleven_v4)"
     },
     "voicestudio": {
       "name": "VoiceStudio (Local)",
@@ -103,8 +103,8 @@
       "isolated_out_of_process": false,
       "commercial_safe": true,
       "requires_spend_approval": true,
-      "status": "Requires authentication",
-      "role": "Optional B-roll & motion-control generation (credits required)"
+      "status": "Installed and verified",
+      "role": "Optional B-roll & motion-control generation (OAuth MCP verified; credits required)"
     },
     "flexclip": {
       "name": "FlexClip MCP",
@@ -116,7 +116,7 @@
       "commercial_safe": true,
       "requires_spend_approval": false,
       "status": "Installed but not verified",
-      "role": "Optional editable cloud video editor (pre-installed MCP; verify via editor_status)"
+      "role": "Optional editable cloud video editor (live editor_status reached MCP and returned EDITOR_NOT_CONNECTED; awaiting browser tab/login)"
     },
     "invideo": {
       "name": "InVideo MCP",
@@ -158,14 +158,13 @@
       "name": "Dreamina (ByteDance / CapCut)",
       "adapter": "DreaminaProvider",
       "license": "Proprietary SaaS",
-      "auth_type": "unofficial_bridge",
-      "env_var": "DREAMINA_API_TOKEN",
-      "isolated_out_of_process": true,
-      "commercial_safe": false,
-      "commercial_note": "No verified official Antigravity MCP; lower priority due to bridge stability.",
+      "auth_type": "oauth_mcp",
+      "mcp_server": "dreamina_dreamina",
+      "isolated_out_of_process": false,
+      "commercial_safe": true,
       "requires_spend_approval": true,
-      "status": "Available but not installed",
-      "role": "Low-priority optional creative B-roll bridge"
+      "status": "Installed and verified",
+      "role": "Optional B-roll & T2V/I2V via official Dreamina MCP (Seedance 2.6, Veo 3.1, Wan 3.0)"
     }
   }
 }

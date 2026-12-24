@@ -2,7 +2,7 @@
 
 Autonomous, resumable, multi-agent content production ecosystem built for **Google Antigravity** to transform authentic product assets (Shopee affiliate URL, photos, raw multi-angle footage, specs, pricing/offers) into persuasive, platform-ready short-form videos for **Shopee Video**, **TikTok**, and **Instagram Reels**.
 
-> **Status:** Phase 1 Foundation Complete (Environment Audit, Documentation Suite, 12-Agent Contracts, Model Router, Provider Abstractions, 16-Stage Resumable State Machine, Local AST Knowledge Graph Builder, Unit Tests).
+> **Status:** Phases 1–8 Complete (Foundation, MarketingSkills MIT 53-skill pack, Voice Production + ElevenLabs `eleven_v4` verified, Multi-Angle Footage Director, FFmpeg 9.1 Vertical Editor & HD Photo-to-Motion Slideshow Engine, Phase 6 AI Media Orchestration, Captions/Social/QA Gate, CI Workflow, and real E2E product run `mng-rompi` reaching `EXPORT_READY` with `auto_published: false`).
 
 ---
 
@@ -43,9 +43,40 @@ $env:PYTHONPATH = "src"; python -m shopee_studio init-project demo-tumbler --tit
 # 6. Check project workflow status
 $env:PYTHONPATH = "src"; python -m shopee_studio status demo-tumbler
 
-# 7. Run test suite
+# 7. Inspect all 14 providers (live status & capabilities)
+$env:PYTHONPATH = "src"; python -m shopee_studio providers
+
+# 8. Ingest a local product folder & run Phase 2 -> Phase 7 end-to-end
+$env:PYTHONPATH = "src"; python -m shopee_studio ingest-folder W:\shopee\products\my-item --run-phase2
+$env:PYTHONPATH = "src"; python -m shopee_studio approve my-item --stage SCRIPT_APPROVAL --decision approved
+$env:PYTHONPATH = "src"; python -m shopee_studio run-phase3 my-item --profile id_warm_narrator --mode auto
+$env:PYTHONPATH = "src"; python -m shopee_studio analyze-footage my-item
+$env:PYTHONPATH = "src"; python -m shopee_studio prepare-storyboard my-item
+$env:PYTHONPATH = "src"; python -m shopee_studio approve my-item --stage STORYBOARD_APPROVAL --decision approved
+$env:PYTHONPATH = "src"; python -m shopee_studio run-phase7 my-item
+$env:PYTHONPATH = "src"; python -m shopee_studio approve my-item --stage FINAL_APPROVAL --decision approved
+$env:PYTHONPATH = "src"; python -m shopee_studio finalize-export my-item
+
+# 9. Render HD vertical photo-to-motion slideshow from authentic product photos
+$env:PYTHONPATH = "src"; python -m shopee_studio render-slideshow my-item --width 1080 --height 1920 --fps 30
+
+# 10. Plan optional synthetic B-roll with fallback & approval gates
+$env:PYTHONPATH = "src"; python -m shopee_studio plan-broll my-item --prompt "Misty outdoor trail B-roll" --provider invideo --spend-approved
+
+# 11. Run full test suite
 $env:PYTHONPATH = "src"; python -m unittest discover -s tests -v
 ```
+
+---
+
+## Verified E2E Production Showcase (`mng-rompi`)
+
+Local product assets (`products/` and `projects/*/artifacts/` are strictly gitignored) completed the full 16-stage workflow to `EXPORT_READY` (`auto_published: false`):
+
+- **Input:** `MnG Rompi Taslan Waterproof Tebal Hoodie` — 15 authentic `800x800` product photos, 1 Shopee MP4 (`358x640`, `54.0s`), `deskripsi.txt`.
+- **Voiceover (live verified):** ElevenLabs OAuth MCP (`eleven_v4`, *Tom*), mastered to `40.72s`, `24 kHz` mono PCM WAV, `-1.5 dBFS` peak, `-16.4 LUFS`, `passed: true`.
+- **HD Photo-to-Motion Slideshow:** `1080x1920`, `30.0 FPS`, `H.264`/`AAC`, `40.733s`, `7,555,868` bytes, `15` uncropped photos over dimmed blurred vertical background, `22` burned-in mobile-safe ASS cues, QA `export_ready: true` (`0` critical failures, `0` warnings).
+- **Multi-Angle Video Assembly:** `1080x1920`, `30.0 FPS`, `H.264`/`AAC`, `30.0s`, `11,280,493` bytes, `12` diversified scene spans, QA `export_ready: true`.
 
 ---
 
