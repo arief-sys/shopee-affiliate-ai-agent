@@ -12,12 +12,14 @@ from shopee_studio.agents.registry import AgentRegistry
 from shopee_studio.agents.voice_production import load_voice_profiles
 from shopee_studio.audio.processor import analyze_audio_quality
 from shopee_studio.audit.inspector import inspect_environment
+from shopee_studio.footage.analyzer import classify_camera_angles, detect_scenes, probe_video_clip
 from shopee_studio.graph.builder import build_knowledge_graph
 from shopee_studio.models.common import ApprovalStatus
 from shopee_studio.models.product import ProductInput
 from shopee_studio.models.workflow import WorkflowStage
 from shopee_studio.pipeline.phase2 import Phase2Pipeline
 from shopee_studio.pipeline.phase3 import Phase3Pipeline
+from shopee_studio.pipeline.phase4 import Phase4Pipeline
 from shopee_studio.providers.voice import (
     ElevenLabsProvider,
     GeminiTTSProvider,
@@ -150,6 +152,33 @@ def _cmd_run_phase3(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_inspect_clip(args: argparse.Namespace) -> int:
+    path = Path(args.video_path)
+    meta = probe_video_clip(path, clip_id=path.stem)
+    scenes = detect_scenes(path, meta.clip_id, duration_sec=meta.duration_sec, threshold=args.scene_threshold)
+    angles = classify_camera_angles(meta, scenes)
+    payload = {
+        "clip": meta.model_dump(mode="json"),
+        "scenes": [s.model_dump(mode="json") for s in scenes],
+        "angles": [a.model_dump(mode="json") for a in angles],
+    }
+    print(json.dumps(payload, indent=2))
+    return 0
+
+
+def _cmd_analyze_footage(args: argparse.Namespace) -> int:
+    projects_root = Path(args.projects_root) if args.projects_root else None
+    pipeline = Phase4Pipeline(projects_root=projects_root)
+    result = pipeline.run(
+        args.slug,
+        footage_paths=args.footage,
+        scene_threshold=args.scene_threshold,
+        force=args.force,
+    )
+    print(result.model_dump_json(indent=2))
+    return 0
+
+
 def _cmd_status(args: argparse.Namespace) -> int:
     engine = ProductionWorkflowEngine()
     state = engine.load_state(args.slug)
@@ -235,6 +264,19 @@ def build_parser() -> argparse.ArgumentParser:
     p_p3.add_argument("--force", action="store_true")
     p_p3.add_argument("--projects-root", default=None)
     p_p3.set_defaults(func=_cmd_run_phase3)
+
+    p_insp = sub.add_parser("inspect-clip", help="Probe a video clip with ffprobe and FFmpeg scdet")
+    p_insp.add_argument("video_path", help="Path to video clip")
+    p_insp.add_argument("--scene-threshold", type=float, default=10.0)
+    p_insp.set_defaults(func=_cmd_inspect_clip)
+
+    p_p4 = sub.add_parser("analyze-footage", help="Run Phase 4 footage intelligence & multi-angle director")
+    p_p4.add_argument("slug", help="Project slug")
+    p_p4.add_argument("--footage", nargs="+", default=None, help="Raw video footage paths")
+    p_p4.add_argument("--scene-threshold", type=float, default=10.0)
+    p_p4.add_argument("--force", action="store_true")
+    p_p4.add_argument("--projects-root", default=None)
+    p_p4.set_defaults(func=_cmd_analyze_footage)
 
     p_status = sub.add_parser("status", help="Show workflow status for an existing project")
     p_status.add_argument("slug", help="Project slug")

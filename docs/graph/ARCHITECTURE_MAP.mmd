@@ -4,6 +4,7 @@ flowchart TD
     shopee_studio_agents["shopee_studio.agents"]
     shopee_studio_agents_base["shopee_studio.agents.base"]
     shopee_studio_agents_creative_director["shopee_studio.agents.creative_director"]
+    shopee_studio_agents_footage_intelligence["shopee_studio.agents.footage_intelligence"]
     shopee_studio_agents_marketing_research["shopee_studio.agents.marketing_research"]
     shopee_studio_agents_product_intelligence["shopee_studio.agents.product_intelligence"]
     shopee_studio_agents_registry["shopee_studio.agents.registry"]
@@ -14,6 +15,9 @@ flowchart TD
     shopee_studio_audit["shopee_studio.audit"]
     shopee_studio_audit_inspector["shopee_studio.audit.inspector"]
     shopee_studio_cli["shopee_studio.cli"]
+    shopee_studio_footage["shopee_studio.footage"]
+    shopee_studio_footage_analyzer["shopee_studio.footage.analyzer"]
+    shopee_studio_footage_director["shopee_studio.footage.director"]
     shopee_studio_graph["shopee_studio.graph"]
     shopee_studio_graph_builder["shopee_studio.graph.builder"]
     shopee_studio_llm["shopee_studio.llm"]
@@ -29,6 +33,7 @@ flowchart TD
     shopee_studio_pipeline["shopee_studio.pipeline"]
     shopee_studio_pipeline_phase2["shopee_studio.pipeline.phase2"]
     shopee_studio_pipeline_phase3["shopee_studio.pipeline.phase3"]
+    shopee_studio_pipeline_phase4["shopee_studio.pipeline.phase4"]
     shopee_studio_providers["shopee_studio.providers"]
     shopee_studio_providers_base["shopee_studio.providers.base"]
     shopee_studio_providers_media["shopee_studio.providers.media"]
@@ -43,6 +48,7 @@ flowchart TD
     shopee_studio___main__ --> shopee_studio_cli
     shopee_studio_agents --> shopee_studio_agents_base
     shopee_studio_agents --> shopee_studio_agents_creative_director
+    shopee_studio_agents --> shopee_studio_agents_footage_intelligence
     shopee_studio_agents --> shopee_studio_agents_marketing_research
     shopee_studio_agents --> shopee_studio_agents_product_intelligence
     shopee_studio_agents --> shopee_studio_agents_registry
@@ -53,6 +59,12 @@ flowchart TD
     shopee_studio_agents_creative_director --> shopee_studio_agents_registry
     shopee_studio_agents_creative_director --> shopee_studio_llm_client
     shopee_studio_agents_creative_director --> shopee_studio_models_product
+    shopee_studio_agents_footage_intelligence --> shopee_studio_agents_base
+    shopee_studio_agents_footage_intelligence --> shopee_studio_agents_registry
+    shopee_studio_agents_footage_intelligence --> shopee_studio_footage_analyzer
+    shopee_studio_agents_footage_intelligence --> shopee_studio_footage_director
+    shopee_studio_agents_footage_intelligence --> shopee_studio_models_footage
+    shopee_studio_agents_footage_intelligence --> shopee_studio_models_script
     shopee_studio_agents_marketing_research --> shopee_studio_agents_base
     shopee_studio_agents_marketing_research --> shopee_studio_agents_registry
     shopee_studio_agents_marketing_research --> shopee_studio_llm_client
@@ -83,16 +95,25 @@ flowchart TD
     shopee_studio_cli --> shopee_studio_agents_voice_production
     shopee_studio_cli --> shopee_studio_audio_processor
     shopee_studio_cli --> shopee_studio_audit_inspector
+    shopee_studio_cli --> shopee_studio_footage_analyzer
     shopee_studio_cli --> shopee_studio_graph_builder
     shopee_studio_cli --> shopee_studio_models_common
     shopee_studio_cli --> shopee_studio_models_product
     shopee_studio_cli --> shopee_studio_models_workflow
     shopee_studio_cli --> shopee_studio_pipeline_phase2
     shopee_studio_cli --> shopee_studio_pipeline_phase3
+    shopee_studio_cli --> shopee_studio_pipeline_phase4
     shopee_studio_cli --> shopee_studio_providers_voice
     shopee_studio_cli --> shopee_studio_routing_router
     shopee_studio_cli --> shopee_studio_skills_marketing
     shopee_studio_cli --> shopee_studio_workflow_engine
+    shopee_studio_footage --> shopee_studio_footage_analyzer
+    shopee_studio_footage --> shopee_studio_footage_director
+    shopee_studio_footage_analyzer --> shopee_studio_models_common
+    shopee_studio_footage_analyzer --> shopee_studio_models_footage
+    shopee_studio_footage_director --> shopee_studio_models_common
+    shopee_studio_footage_director --> shopee_studio_models_footage
+    shopee_studio_footage_director --> shopee_studio_models_script
     shopee_studio_graph --> shopee_studio_graph_builder
     shopee_studio_graph_builder --> shopee_studio_agents_registry
     shopee_studio_graph_builder --> shopee_studio_models_workflow
@@ -113,6 +134,7 @@ flowchart TD
     shopee_studio_models_workflow --> shopee_studio_models_common
     shopee_studio_pipeline --> shopee_studio_pipeline_phase2
     shopee_studio_pipeline --> shopee_studio_pipeline_phase3
+    shopee_studio_pipeline --> shopee_studio_pipeline_phase4
     shopee_studio_pipeline_phase2 --> shopee_studio_agents_creative_director
     shopee_studio_pipeline_phase2 --> shopee_studio_agents_marketing_research
     shopee_studio_pipeline_phase2 --> shopee_studio_agents_product_intelligence
@@ -130,6 +152,12 @@ flowchart TD
     shopee_studio_pipeline_phase3 --> shopee_studio_models_script
     shopee_studio_pipeline_phase3 --> shopee_studio_models_workflow
     shopee_studio_pipeline_phase3 --> shopee_studio_workflow_engine
+    shopee_studio_pipeline_phase4 --> shopee_studio_agents_footage_intelligence
+    shopee_studio_pipeline_phase4 --> shopee_studio_models_footage
+    shopee_studio_pipeline_phase4 --> shopee_studio_models_product
+    shopee_studio_pipeline_phase4 --> shopee_studio_models_script
+    shopee_studio_pipeline_phase4 --> shopee_studio_models_workflow
+    shopee_studio_pipeline_phase4 --> shopee_studio_workflow_engine
     shopee_studio_providers --> shopee_studio_providers_base
     shopee_studio_providers --> shopee_studio_providers_media
     shopee_studio_providers --> shopee_studio_providers_video
