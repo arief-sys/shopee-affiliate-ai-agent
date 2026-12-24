@@ -32,9 +32,9 @@
     "id_elevenlabs_studio": {
       "profile_id": "id_elevenlabs_studio",
       "provider": "elevenlabs",
-      "voice_name": "default_id_voice",
+      "voice_name": "BxH8oMlxtmhtFrSd6Ni9",
       "language": "id",
-      "style_instructions": "expressive commercial Indonesian narration",
+      "style_instructions": "Tom - Casual and Energetic (Indonesian male professional library voice)",
       "speaking_rate": 1.0
     },
     "id_voicestudio_local": {

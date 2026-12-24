@@ -18,7 +18,9 @@ from shopee_studio.footage import (
 )
 from shopee_studio.models import (
     ApprovalStatus,
+    CameraAngleRecord,
     CameraAngleType,
+    ClipMetadata,
     FootageInventory,
     ProductInput,
     SceneScript,
@@ -216,6 +218,39 @@ class TestPhase4Footage(unittest.TestCase):
             ):
                 self.assertIn(name, res.artifact_paths)
                 self.assertTrue(Path(res.artifact_paths[name]).is_file())
+
+    def test_director_diversifies_scenes_within_single_long_clip(self):
+        clip = ClipMetadata(
+            clip_id="clip_01",
+            file_path="long.mp4",
+            duration_sec=18.0,
+            width=1080,
+            height=1920,
+            fps=30.0,
+        )
+        inv = FootageInventory(clips=[clip], total_duration_sec=18.0)
+        angles = [
+            CameraAngleRecord(
+                clip_id="clip_01",
+                start_sec=float(i * 3),
+                end_sec=float((i + 1) * 3),
+                angle=CameraAngleType.UNKNOWN,
+                confidence=0.35,
+            )
+            for i in range(6)
+        ]
+        moments = extract_best_moments([clip], angles)
+        script = VideoScript(
+            scenes=[
+                SceneScript(scene_number=1, beat_label="Hook", voiceover_text="a", duration_sec=2.0, suggested_shot_purpose="product_showcase"),
+                SceneScript(scene_number=2, beat_label="Demo", voiceover_text="b", duration_sec=2.0, suggested_shot_purpose="product_showcase"),
+                SceneScript(scene_number=3, beat_label="Proof", voiceover_text="c", duration_sec=2.0, suggested_shot_purpose="product_showcase"),
+                SceneScript(scene_number=4, beat_label="CTA", voiceover_text="d", duration_sec=2.0, suggested_shot_purpose="product_showcase"),
+            ]
+        )
+        plan = select_shots_for_script(script, inv, angles, moments)
+        starts = [s.source_start_sec for s in plan.shots]
+        self.assertEqual(len(starts), len(set(starts)), f"Expected diverse scenes, got {starts}")
 
     def test_cli_inspect_clip(self):
         with tempfile.TemporaryDirectory() as tmp:

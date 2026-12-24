@@ -13,7 +13,7 @@
 | `gemini-api_gemini-api-docs` | `2` (eager: `gemini_search_docs`, `gemini_get_doc`) | None (docs server) | Installed and verified | Actively queried during Phase 1 audit |
 | `flexclip` | `72` (lazy tools exposed in session) | Browser session login (`editor_status`) | Installed but not verified / Requires authentication | **Pre-existing installation detected.** Do NOT overwrite `mcp_config.json` |
 | `canva_canva` | `38` (lazy) | OAuth (plugin) | Installed but not verified | Useful for thumbnails, product ads, carousels |
-| `elevenlabs_elevenlabs` | `275` (lazy) | Hosted OAuth MCP (`https://api.elevenlabs.io/v1/mcp`) | **Requires authentication** | Probe live gagal (`400 Bad Request: invalid_grant — Invalid refresh token`); hubungkan ulang OAuth di Plugins Manager |
+| `elevenlabs_elevenlabs` | `275` (lazy) | Hosted OAuth MCP (`https://api.elevenlabs.io/v1/mcp`) | **Installed and verified** | OAuth terhubung; `creative_list_voices` (ID: *Lia*, *Dian*, *Tom*) & `account_get_usage` terverifikasi (Free tier 10.000 kredit/bulan; uji generasi sempat busy, `0` kredit terpakai) |
 | `figma_figma` | `60` (lazy) | OAuth (plugin) | Installed but not verified | Useful for brand design systems & motion templates |
 | `kling-ai_kling-ai` | `19` (lazy) | Native Antigravity OAuth (`https://kling.ai/mcp/plugin`) | **Installed and verified** | Probe live `who_am_i` berhasil (`mcpVersion 1.3.6`); model video/image/motion tersedia (kredit berbayar berlaku saat generate) |
 

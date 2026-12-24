@@ -74,20 +74,33 @@ def _pick_best_candidate(
     preferred_angles: List[CameraAngleType],
     score_map: Dict[Tuple[str, float, float], float],
     last_pair: Tuple[str, CameraAngleType] | None,
+    used_counts: Dict[Tuple[str, float, float], int],
 ) -> CameraAngleRecord:
-    def rank_key(rec: CameraAngleRecord) -> Tuple[int, int, float]:
-        # 1. Angle priority match (lower index is better)
+    def rank_key(rec: CameraAngleRecord) -> Tuple[int, int, int, int, int, float]:
+        # 1. Prefer clips matching a requested non-UNKNOWN angle first
         if rec.angle in preferred_angles:
+            angle_mismatch = 0
             angle_rank = preferred_angles.index(rec.angle)
         elif rec.angle == CameraAngleType.UNKNOWN:
+            angle_mismatch = 1
             angle_rank = len(preferred_angles) + 1
         else:
+            angle_mismatch = 1
             angle_rank = len(preferred_angles)
-        # 2. Avoid repeating exact same (clip_id, angle) back-to-back if alternatives exist
+
+        # 2. Always prefer unused exact scene intervals before repeating any span
+        span_key = (rec.clip_id, rec.start_sec, rec.end_sec)
+        used_count = used_counts.get(span_key, 0)
+
+        # 3. Prefer usable spans >= 0.8s over micro-cuts
+        short_penalty = 1 if (rec.end_sec - rec.start_sec) < 0.8 else 0
+
+        # 4. Avoid repeating exact same (clip_id, angle) back-to-back if alternatives exist
         repeat_penalty = 1 if (last_pair and (rec.clip_id, rec.angle) == last_pair) else 0
-        # 3. Higher measured score wins
-        score = score_map.get((rec.clip_id, rec.start_sec, rec.end_sec), rec.confidence)
-        return (repeat_penalty, angle_rank, -score)
+
+        # 5. Higher measured score wins (tie-break by earlier natural progression)
+        score = score_map.get(span_key, rec.confidence)
+        return (angle_mismatch, used_count, short_penalty, repeat_penalty, angle_rank, -score)
 
     return min(candidates, key=rank_key)
 
@@ -107,6 +120,7 @@ def select_shots_for_script(
     score_map = {(m.clip_id, m.start_sec, m.end_sec): m.score for m in best_moments}
     shots: List[ShotSelectionItem] = []
     last_pair: Tuple[str, CameraAngleType] | None = None
+    used_counts: Dict[Tuple[str, float, float], int] = {}
     seq = 1
 
     for scene in script.scenes:
@@ -121,7 +135,9 @@ def select_shots_for_script(
                 target_dur = remaining
             target_dur = round(max(0.5, target_dur), 3)
 
-            chosen = _pick_best_candidate(angles, preferred, score_map, last_pair)
+            chosen = _pick_best_candidate(angles, preferred, score_map, last_pair, used_counts)
+            span_key = (chosen.clip_id, chosen.start_sec, chosen.end_sec)
+            used_counts[span_key] = used_counts.get(span_key, 0) + 1
             avail_dur = max(0.5, round(chosen.end_sec - chosen.start_sec, 3))
             used_dur = round(min(target_dur, avail_dur), 3)
             src_start = round(chosen.start_sec, 3)

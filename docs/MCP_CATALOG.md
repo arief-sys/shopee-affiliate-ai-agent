@@ -5,7 +5,7 @@
 | `gemini-api_gemini-api-docs` | Installed and verified | 2 (eager) | Plugin MCP | None | All agents (live API docs lookup) |
 | `flexclip` | Installed but not verified / Requires auth | 72 schemas | Local `@flexclip/mcp` | Browser login (`editor_status`) | `video_editor` (optional editable target) |
 | `canva_canva` | Installed but not verified | 38 | Remote plugin MCP | OAuth | `creative_director`, `visual_production`, `social_packaging` |
-| `elevenlabs_elevenlabs` | Requires authentication | 275 | Hosted OAuth (`https://api.elevenlabs.io/v1/mcp`) | OAuth reconnect diperlukan (`invalid_grant`) | `voice_production` |
+| `elevenlabs_elevenlabs` | Installed and verified | 275 | Hosted OAuth (`https://api.elevenlabs.io/v1/mcp`) | OAuth aktif + Free tier 10.000 kredit/bulan | `voice_production` |
 | `figma_figma` | Installed but not verified | 60 | Remote plugin MCP | OAuth | `creative_director` (brand design systems) |
 | `kling-ai_kling-ai` | Installed and verified | 19 | Remote plugin MCP (`https://kling.ai/mcp/plugin`) | Native OAuth terverifikasi (`mcpVersion 1.3.6`) + credits | `visual_production` |
 | `graphify_graphify` | Installed and verified (unindexed) | Cloud MCP | Remote plugin MCP | OAuth (`arief-s-workspace-d4dc0a`, `needs_github`) | Architecture / dependency intelligence |

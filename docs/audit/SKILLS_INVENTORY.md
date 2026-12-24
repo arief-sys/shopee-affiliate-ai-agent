@@ -11,7 +11,7 @@
 |---|---|---|---|---|
 | `canva` | 15 | `canva-agent-guide`, `canva-autofill`, `canva-brand-check`, `canva-bulk-create`, `canva-cli`, `canva-create-flyer`, `canva-design-feedback`, `canva-edit-design`, `canva-implement-feedback`, `canva-instagram-post`, `canva-product-ad`, `canva-resize-for-social-media`, `canva-social-media-campaign`, `canva-template-autofill-setup`, `canva-thumbnail-maker` | — | Installed but not verified |
 | `chrome-devtools-plugin` | 7 | `a11y-debugging`, `chrome-devtools`, `cookie-debugging`, `debug-optimize-lcp`, `inspect-in-devtools`, `memory-leak-debugging`, `troubleshooting` | — | Installed but not verified |
-| `elevenlabs` | 1 | `elevenlabs` | — | Requires authentication (OAuth refresh token `invalid_grant`; reconnect di Plugins Manager) |
+| `elevenlabs` | 1 | `elevenlabs` | — | Installed and verified (OAuth aktif, suara ID tersedia, Free tier 10.000 kredit) |
 | `figma` | 18 | `figma-3d-transforms`, `figma-code-connect`, `figma-code-workflows`, `figma-create-new-file`, `figma-design-to-code`, `figma-generate-design`, `figma-generate-diagram`, `figma-generate-library`, `figma-generative-plugins`, `figma-implement-motion`, `figma-shaders`, `figma-spec`, `figma-swiftui`, `figma-use`, `figma-use-figjam`, `figma-use-motion`, `figma-use-slides`, `figma-weave-workflows` | — | Installed but not verified |
 | `gcalendar` | 1 | `gcalendar` | — | Requires authentication (`google` OAuth not connected) |
 | `gdocs` | 1 | `gdocs` | — | Installed and verified (connected: `arief.study@gmail.com`) |
