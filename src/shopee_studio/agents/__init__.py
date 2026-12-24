@@ -1,4 +1,5 @@
 from shopee_studio.agents.base import AgentContract, BaseAgent
+from shopee_studio.agents.caption import CaptionAgent, CaptionAgentInput, CaptionAgentOutput
 from shopee_studio.agents.creative_director import CreativeDirectorAgent, CreativeDirectorInput
 from shopee_studio.agents.footage_intelligence import (
     FootageIntelligenceAgent,
@@ -7,8 +8,18 @@ from shopee_studio.agents.footage_intelligence import (
 )
 from shopee_studio.agents.marketing_research import MarketingResearchAgent, MarketingResearchInput
 from shopee_studio.agents.product_intelligence import ProductIntelligenceAgent
+from shopee_studio.agents.quality_assurance import (
+    QualityAssuranceAgent,
+    QualityAssuranceInput,
+    QualityAssuranceOutput,
+)
 from shopee_studio.agents.registry import AGENT_CONTRACTS, AgentRegistry
 from shopee_studio.agents.scriptwriter import ScriptwriterAgent, ScriptwriterInput
+from shopee_studio.agents.social_packaging import (
+    SocialPackagingAgent,
+    SocialPackagingInput,
+    SocialPackagingOutput,
+)
 from shopee_studio.agents.video_editor import VideoEditorAgent, VideoEditorInput, VideoEditorOutput
 from shopee_studio.agents.visual_production import (
     VisualProductionAgent,
@@ -28,6 +39,9 @@ __all__ = [
     "AgentContract",
     "AgentRegistry",
     "BaseAgent",
+    "CaptionAgent",
+    "CaptionAgentInput",
+    "CaptionAgentOutput",
     "CreativeDirectorAgent",
     "CreativeDirectorInput",
     "FootageIntelligenceAgent",
@@ -36,8 +50,14 @@ __all__ = [
     "MarketingResearchAgent",
     "MarketingResearchInput",
     "ProductIntelligenceAgent",
+    "QualityAssuranceAgent",
+    "QualityAssuranceInput",
+    "QualityAssuranceOutput",
     "ScriptwriterAgent",
     "ScriptwriterInput",
+    "SocialPackagingAgent",
+    "SocialPackagingInput",
+    "SocialPackagingOutput",
     "VideoEditorAgent",
     "VideoEditorInput",
     "VideoEditorOutput",

@@ -31,6 +31,7 @@ npm-debug.log*
 # Production project media & rendered outputs
 products/
 projects/*/media/
+projects/*/artifacts/
 projects/*/exports/
 projects/*/checkpoints/
 projects/*/state/

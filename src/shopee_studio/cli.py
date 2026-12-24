@@ -14,6 +14,7 @@ from shopee_studio.audio.processor import analyze_audio_quality
 from shopee_studio.audit.inspector import inspect_environment
 from shopee_studio.footage.analyzer import classify_camera_angles, detect_scenes, probe_video_clip
 from shopee_studio.graph.builder import build_knowledge_graph
+from shopee_studio.ingest.folder import load_product_folder
 from shopee_studio.models.common import ApprovalStatus
 from shopee_studio.models.product import ProductInput
 from shopee_studio.models.workflow import WorkflowStage
@@ -21,6 +22,7 @@ from shopee_studio.pipeline.phase2 import Phase2Pipeline
 from shopee_studio.pipeline.phase3 import Phase3Pipeline
 from shopee_studio.pipeline.phase4 import Phase4Pipeline
 from shopee_studio.pipeline.phase5 import Phase5Pipeline
+from shopee_studio.pipeline.phase7 import Phase7Pipeline
 from shopee_studio.providers.voice import (
     ElevenLabsProvider,
     GeminiTTSProvider,
@@ -202,6 +204,44 @@ def _cmd_edit_video(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_ingest_folder(args: argparse.Namespace) -> int:
+    product = load_product_folder(
+        Path(args.folder_path),
+        slug=args.slug,
+        shopee_url=args.url,
+        price_display=args.price,
+        language=args.language,
+    )
+    if args.run_phase2:
+        projects_root = Path(args.projects_root) if args.projects_root else None
+        res = Phase2Pipeline(projects_root=projects_root).run(
+            product, requested_mode=args.mode, force=args.force
+        )
+        print(res.model_dump_json(indent=2))
+    else:
+        print(product.model_dump_json(indent=2))
+    return 0
+
+
+def _cmd_run_phase7(args: argparse.Namespace) -> int:
+    projects_root = Path(args.projects_root) if args.projects_root else None
+    res = Phase7Pipeline(projects_root=projects_root).run_post_production(
+        args.slug,
+        width=args.width,
+        height=args.height,
+        fps=args.fps,
+    )
+    print(res.model_dump_json(indent=2))
+    return 0
+
+
+def _cmd_finalize_export(args: argparse.Namespace) -> int:
+    projects_root = Path(args.projects_root) if args.projects_root else None
+    res = Phase7Pipeline(projects_root=projects_root).finalize_export(args.slug)
+    print(res.model_dump_json(indent=2))
+    return 0
+
+
 def _cmd_status(args: argparse.Namespace) -> int:
     engine = ProductionWorkflowEngine()
     state = engine.load_state(args.slug)
@@ -315,6 +355,31 @@ def build_parser() -> argparse.ArgumentParser:
     p_ed.add_argument("--force", action="store_true")
     p_ed.add_argument("--projects-root", default=None)
     p_ed.set_defaults(func=_cmd_edit_video)
+
+    p_ing = sub.add_parser("ingest-folder", help="Ingest a local product folder (deskripsi.txt, images, videos)")
+    p_ing.add_argument("folder_path", help="Path to local product folder")
+    p_ing.add_argument("--slug", default=None)
+    p_ing.add_argument("--url", default=None, help="Shopee affiliate product URL")
+    p_ing.add_argument("--price", default=None, help="Display price (e.g. Rp129.000)")
+    p_ing.add_argument("--language", default="id")
+    p_ing.add_argument("--mode", default="auto", choices=["auto", "offline", "gemini"])
+    p_ing.add_argument("--run-phase2", action="store_true")
+    p_ing.add_argument("--force", action="store_true")
+    p_ing.add_argument("--projects-root", default=None)
+    p_ing.set_defaults(func=_cmd_ingest_folder)
+
+    p_p7 = sub.add_parser("run-phase7", help="Run captions, burned-in render, social packaging, and QA")
+    p_p7.add_argument("slug", help="Project slug")
+    p_p7.add_argument("--width", type=int, default=1080)
+    p_p7.add_argument("--height", type=int, default=1920)
+    p_p7.add_argument("--fps", type=int, default=30)
+    p_p7.add_argument("--projects-root", default=None)
+    p_p7.set_defaults(func=_cmd_run_phase7)
+
+    p_exp = sub.add_parser("finalize-export", help="Finalize EXPORT_READY package after FINAL_APPROVAL")
+    p_exp.add_argument("slug", help="Project slug")
+    p_exp.add_argument("--projects-root", default=None)
+    p_exp.set_defaults(func=_cmd_finalize_export)
 
     p_status = sub.add_parser("status", help="Show workflow status for an existing project")
     p_status.add_argument("slug", help="Project slug")

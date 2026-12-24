@@ -23,20 +23,60 @@ _UNVERIFIED_BUZZWORD_PATTERNS: List[tuple[str, str]] = [
 ]
 
 _CATEGORY_KEYWORDS: List[tuple[str, List[str]]] = [
+    (
+        "fashion",
+        [
+            "rompi", "vest", "hoodie", "mantel", "taslan", "pakaian", "outdoor",
+            "baju", "kaos", "kemeja", "jaket", "celana", "tas", "sepatu", "hijab", "dress",
+        ],
+    ),
     ("drinkware", ["tumbler", "botol", "bottle", "mug", "termos", "cup", "gelas", "insulated"]),
     ("skincare", ["serum", "moisturizer", "sunscreen", "cleanser", "toner", "cream", "skincare", "wajah"]),
     ("electronics", ["charger", "powerbank", "earbuds", "tws", "kabel", "cable", "speaker", "lampu", "usb"]),
     ("home_living", ["vacuum", "rak", "organizer", "handuk", "sprei", "pisau", "panci", "wajan", "dapur"]),
-    ("fashion", ["baju", "kaos", "kemeja", "jaket", "celana", "tas", "sepatu", "hijab", "dress"]),
 ]
+
+_NON_FEATURE_SPEC_KEYS = {
+    "stok",
+    "merek",
+    "asal produk",
+    "dikirim dari",
+    "produk custom",
+    "mystery box",
+    "sertifikat halal",
+    "no. sertifikasi (halal)",
+    "bahan non halal",
+    "panjang atasan",
+}
+
+_HIGH_PRIORITY_SPEC_KEYS = (
+    "bahan utama",
+    "isi dakron",
+    "furing",
+    "kapasitas",
+    "material dalam",
+    "material",
+    "bahan",
+    "pilihan ukuran",
+    "tipe tutup",
+    "dimensi",
+    "gaya",
+    "acara",
+)
 
 
 def _infer_category(product: ProductInput) -> str:
     haystack = f"{product.product_title} {product.description} {' '.join(product.specifications.values())}".lower()
+    best_cat = "general_ecommerce"
+    best_score = 0
     for category, keywords in _CATEGORY_KEYWORDS:
-        if any(kw in haystack for kw in keywords):
-            return category
-    return "general_ecommerce"
+        score = sum(
+            1 for kw in keywords if re.search(rf"\b{re.escape(kw)}\b", haystack, flags=re.IGNORECASE)
+        )
+        if score > best_score:
+            best_score = score
+            best_cat = category
+    return best_cat
 
 
 def _split_sentences(text: str) -> List[str]:
@@ -97,20 +137,39 @@ class ProductIntelligenceAgent(BaseAgent):
                 )
 
         if payload.specifications:
+            prioritized_features: List[tuple[int, str]] = []
             for key, value in payload.specifications.items():
                 fact_text = f"{key}: {value}"
                 verified_facts.append(
                     VerifiedFact(claim=fact_text, source=f"product_input.specifications.{key}")
                 )
-                features.append(fact_text)
+                key_low = key.strip().lower()
+                if key_low in _NON_FEATURE_SPEC_KEYS:
+                    continue
+                if key_low in _HIGH_PRIORITY_SPEC_KEYS:
+                    rank = _HIGH_PRIORITY_SPEC_KEYS.index(key_low)
+                else:
+                    rank = len(_HIGH_PRIORITY_SPEC_KEYS)
+                prioritized_features.append((rank, fact_text))
                 benefits.append(f"Mendukung kebutuhan penggunaan berdasarkan spesifikasi '{key}' ({value}).")
+            prioritized_features.sort(key=lambda item: item[0])
+            features.extend(text for _, text in prioritized_features)
+            if not features:
+                for key, value in payload.specifications.items():
+                    features.append(f"{key}: {value}")
         else:
             limitations.append("Spesifikasi teknis terstruktur belum tersedia.")
 
         # Inspect description sentences: flag buzzwords as assumptions rather than verified facts.
         desc_text = payload.description.strip()
         lowered_desc = f"{payload.product_title} {desc_text}".lower()
+        halal_explicit_none = (
+            payload.specifications.get("Sertifikat Halal", "").strip().lower() in ("belum ada", "tidak ada", "none")
+        )
         for pattern, warning in _UNVERIFIED_BUZZWORD_PATTERNS:
+            if pattern == r"\bhalal\b" and halal_explicit_none:
+                limitations.append("Sertifikat Halal tercatat 'Belum Ada'; jangan klaim bersertifikat Halal.")
+                continue
             if re.search(pattern, lowered_desc, flags=re.IGNORECASE):
                 assumptions.append(warning)
 

@@ -70,6 +70,21 @@ _CATEGORY_AUDIENCE_MAP = {
             "Bagaimana ketentuan garansi atau layanan purna jual?",
         ],
     },
+    "fashion": {
+        "segment": "Pengguna harian & aktivitas luar ruang yang mencari pakaian fungsional dan nyaman",
+        "pain_points": [
+            "Sulit memastikan ketebalan bahan dan perlindungan angin/air hanya dari foto katalog",
+            "Khawatir salah memilih ukuran (M–XXL) saat belanja pakaian online",
+        ],
+        "motivations": [
+            "Bahan tahan cuaca dan nyaman dipakai harian tanpa terasa berat",
+            "Panduan ukuran jelas serta tampilan rapi sesuai aktivitas outdoor maupun kasual",
+        ],
+        "objections": [
+            "Apakah bahan, isi lapisan, dan furing aslinya sesuai deskripsi?",
+            "Ukuran mana yang paling pas dengan berat badan dan tinggi tubuh?",
+        ],
+    },
 }
 
 _DEFAULT_AUDIENCE = {
