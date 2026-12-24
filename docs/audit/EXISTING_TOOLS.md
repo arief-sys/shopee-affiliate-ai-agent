@@ -88,11 +88,11 @@ This confirms FFmpeg 9.1 can handle H.264/AAC 1080x1920 encoding, ASS/SRT burned
 
 | Repository | License | Stack / Runtime | Classification | Planned Phase |
 |---|---|---|---|---|
-| `coreyhaines31/marketingskills` | MIT | Markdown `SKILL.md` library (53 skills) | Available but not installed | Phase 2 |
-| `debpalash/VoiceStudio` | **AGPL-3.0** (model weights may be CC-BY-NC) | Python + TypeScript/Electron; HTTP/WS/CLI/MCP; GPU recommended for heavy workloads | Available but not installed | Phase 3 (isolated out-of-process) |
-| `heygen-com/hyperframes` | Apache-2.0 | Node.js `>=22.19` + FFmpeg; HTML-to-MP4 (`@hyperframes/*`) | Available but not installed | Phase 5 (primary HTML/motion renderer) |
+| `coreyhaines31/marketingskills` | MIT | Markdown `SKILL.md` library (53 skills) | **Installed and verified** | Phase 2 (`third_party/marketingskills/`) |
+| `debpalash/VoiceStudio` | **AGPL-3.0** (model weights may be CC-BY-NC) | Python + TypeScript/Electron; HTTP/WS/CLI/MCP; GPU recommended for heavy workloads | Installed but not verified (offline) | Phase 3 (isolated out-of-process) |
+| `heygen-com/hyperframes` | Apache-2.0 | Node.js `>=22.19` + FFmpeg; HTML-to-MP4 (`hyperframes 0.10.69` global CLI) | **Installed and verified** | Phase 5 (primary HTML/motion renderer) |
 | `OpenMontageInc/OpenMontage` | **AGPL-3.0** | Python `>=3.10` + Node.js + Remotion + FFmpeg | Available but not installed | Phase 5 (isolated out-of-process optional adapter) |
-| `kajisho5/ffmpeg-skill` | MIT | Python `>=3.9` stdlib + FFmpeg `>=6.1` | Available but not installed | Phase 4 / 5 |
+| `kajisho5/ffmpeg-skill` | MIT | Python `>=3.9` stdlib + FFmpeg `>=6.1` | **Installed and verified** | Phase 4 / 5 (`third_party/ffmpeg-skill/`) |
 | `nexu-io/openmotion` | Apache-2.0 | TS/JS/Python; Streamable HTTP MCP (OAuth 2.1) | Available but not installed | Phase 5 |
-| `iart-ai/motion-skills` | MIT | Agent skills (`npx skills add iart-ai/motion-skills`) | Available but not installed | Phase 5 |
-| `Graphify-Labs/graphify` | Apache-2.0 | Python `>=3.10` CLI (`uv tool install graphifyy`) | Available but not installed | Phase 1 uses local AST builder; CLI optional |
+| `iart-ai/motion-skills` | MIT | Agent skills (`third_party/motion-skills/`) | **Installed and verified** | Phase 5 |
+| `Graphify-Labs/graphify` | Apache-2.0 | Python `>=3.10` CLI (`uv tool install graphifyy`) | **Installed and verified** (cloud MCP + local AST) | Phase 1–8 |

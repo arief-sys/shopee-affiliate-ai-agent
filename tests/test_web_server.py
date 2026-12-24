@@ -142,7 +142,20 @@ class TestWebStudioServer(unittest.TestCase):
             self.assertEqual(r_ok.json()["status"], "planned_mcp")
             self.assertEqual(r_ok.json()["provider_id"], "dreamina")
 
-            # 7. Path traversal must NEVER leak files outside artifacts/products
+            # 7. Live provider verification endpoints
+            r_vff = client.post("/api/providers/ffmpeg/verify")
+            self.assertEqual(r_vff.status_code, 200)
+            self.assertTrue(r_vff.json()["verified_live"])
+
+            r_vhf = client.post("/api/providers/hyperframes/verify")
+            self.assertEqual(r_vhf.status_code, 200)
+            self.assertIn("probe_summary", r_vhf.json())
+
+            r_vvs = client.post("/api/providers/voicestudio/verify")
+            self.assertEqual(r_vvs.status_code, 200)
+            self.assertIn("probe_summary", r_vvs.json())
+
+            # 8. Path traversal must NEVER leak files outside artifacts/products
             for bad_path in (
                 "/api/projects/web-demo/media/../../.env",
                 "/api/projects/web-demo/media/%2e%2e/%2e%2e/.env",

@@ -57,8 +57,8 @@
       "license": "Apache-2.0",
       "isolated_out_of_process": true,
       "commercial_safe": true,
-      "status": "Available but not installed",
-      "role": "Primary HTML/CSS programmable motion graphics, overlays & kinetic captions"
+      "status": "Installed and verified",
+      "role": "Primary HTML/CSS programmable motion graphics, overlays & kinetic captions (hyperframes CLI installed globally)"
     },
     "openmotion": {
       "name": "OpenMotion Studio",

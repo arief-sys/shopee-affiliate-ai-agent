@@ -40,6 +40,7 @@ from shopee_studio.providers.media import (
     MediaGenerationRequest,
     MediaProviderOrchestrator,
     ProviderRegistry,
+    verify_provider_live,
 )
 from shopee_studio.routing.router import ModelRouter
 from shopee_studio.skills.marketing import MarketingSkillsLoader
@@ -307,6 +308,13 @@ def create_app(
                 }
             )
         return out
+
+    @app.post("/api/providers/{provider_id}/verify")
+    def api_verify_provider(provider_id: str) -> Dict[str, Any]:
+        try:
+            return verify_provider_live(provider_id)
+        except KeyError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
 
     @app.get("/api/models/route")
     def api_route_model(

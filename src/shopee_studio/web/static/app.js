@@ -521,13 +521,37 @@ function renderProvidersTable() {
         <td><span class="badge ${statusBadgeClass(p.status)}">${esc(p.status)}</span></td>
         <td class="small">${esc(p.license)}${p.isolated_out_of_process ? " · isolated" : ""}</td>
         <td class="small muted">${esc(p.detail)}</td>
+        <td><button class="btn btn-sm" data-verify-provider="${esc(p.provider_id)}" type="button">Uji / Cek</button></td>
       </tr>`)
     .join("");
   $("#providersTableWrap").innerHTML = `
     <table>
-      <thead><tr><th>Provider</th><th>Kategori</th><th>Status</th><th>Lisensi</th><th>Detail</th></tr></thead>
+      <thead><tr><th>Provider</th><th>Kategori</th><th>Status</th><th>Lisensi</th><th>Detail</th><th>Probe Live</th></tr></thead>
       <tbody>${rows}</tbody>
-    </table>`;
+    </table>
+    <pre class="code-box hidden" id="providerVerifyOutput"></pre>`;
+
+  $$("[data-verify-provider]").forEach((btn) =>
+    btn.addEventListener("click", async () => {
+      const pid = btn.dataset.verifyProvider;
+      const out = $("#providerVerifyOutput");
+      btn.disabled = true;
+      btn.textContent = "Mengecek...";
+      try {
+        const res = await api(`/api/providers/${encodeURIComponent(pid)}/verify`, { method: "POST" });
+        out.classList.remove("hidden");
+        out.textContent = JSON.stringify(res, null, 2);
+        showToast(`${pid}: ${res.verified_live ? "Terverifikasi live" : res.status}`);
+      } catch (err) {
+        out.classList.remove("hidden");
+        out.textContent = `Error: ${err.message}`;
+        showToast(`Gagal cek ${pid}: ${err.message}`);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Uji / Cek";
+      }
+    })
+  );
 }
 
 function renderGraphStats() {

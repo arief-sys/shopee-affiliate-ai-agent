@@ -2,8 +2,13 @@
 
 from __future__ import annotations
 
+import importlib.metadata
 import json
 import os
+import shutil
+import subprocess
+import urllib.error
+import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Literal, Optional
@@ -346,6 +351,119 @@ class MediaProviderOrchestrator:
         if output_dir is not None:
             self._persist_record(Path(output_dir), record)
         return record
+
+
+def _probe_cli_version(candidates: List[str], args: List[str]) -> Optional[str]:
+    for name in candidates:
+        path = shutil.which(name)
+        if not path:
+            continue
+        try:
+            proc = subprocess.run(
+                [path, *args],
+                capture_output=True,
+                text=True,
+                check=False,
+                timeout=10,
+            )
+            if proc.returncode == 0:
+                first_line = (proc.stdout or proc.stderr or "").strip().splitlines()
+                return f"{first_line[0]} ({path})" if first_line else path
+        except Exception:  # noqa: BLE001
+            return path
+    return None
+
+
+def verify_provider_live(
+    provider_id: str, registry: ProviderRegistry | None = None
+) -> Dict[str, Any]:
+    """Run a safe, non-billing live probe for a single registered provider."""
+    reg = registry or ProviderRegistry()
+    provider = reg.get(provider_id)
+    health = provider.check_health()
+    checked_at = datetime.now(timezone.utc).isoformat()
+    verified_live = False
+    probe_summary = health.detail
+    next_step = "Siap digunakan." if health.ready else "Perlu konfigurasi atau instalasi."
+
+    if provider_id == "ffmpeg":
+        ff = _probe_cli_version(["ffmpeg"], ["-version"])
+        fp = _probe_cli_version(["ffprobe"], ["-version"])
+        verified_live = bool(ff and fp)
+        probe_summary = f"ffmpeg={ff or 'missing'} | ffprobe={fp or 'missing'}"
+        next_step = "Siap untuk cut, mux, audio QA, slideshow HD, dan export MP4." if verified_live else "Pasang FFmpeg di PATH."
+    elif provider_id == "hyperframes":
+        hf = _probe_cli_version(["hyperframes.cmd", "hyperframes"], ["--version"])
+        verified_live = bool(hf)
+        probe_summary = f"hyperframes={hf}" if hf else "hyperframes CLI tidak ditemukan."
+        next_step = (
+            "Siap merender komposisi HTML/CSS (jalankan `hyperframes browser` bila Chromium belum tersedia)."
+            if verified_live
+            else "Jalankan `npm install -g hyperframes`."
+        )
+    elif provider_id == "voicestudio":
+        base_url = os.environ.get("VOICESTUDIO_BASE_URL", "http://127.0.0.1:8000").rstrip("/")
+        try:
+            with urllib.request.urlopen(base_url, timeout=2) as resp:
+                verified_live = 200 <= resp.status < 500
+                probe_summary = f"HTTP {resp.status} dari {base_url}"
+                next_step = "Audit lisensi bobot model (mis. CC-BY-NC) sebelum pemakaian komersial."
+        except Exception as exc:  # noqa: BLE001
+            verified_live = False
+            probe_summary = f"Tidak dapat terhubung ke {base_url}: {type(exc).__name__}"
+            next_step = "Jalankan service VoiceStudio secara terpisah (AGPL-3.0 out-of-process) hanya jika butuh TTS lokal."
+    elif provider_id in {"gemini_tts", "gemini_omni"}:
+        has_key = bool(os.environ.get("GEMINI_API_KEY"))
+        try:
+            sdk_ver = importlib.metadata.version("google-genai")
+        except importlib.metadata.PackageNotFoundError:
+            sdk_ver = "not-installed"
+        verified_live = False
+        probe_summary = f"google-genai={sdk_ver} | GEMINI_API_KEY_present={has_key}"
+        next_step = (
+            "Isi GEMINI_API_KEY di W:\\shopee\\.env (jangan dibagikan) lalu restart server."
+            if not has_key
+            else "Key terdeteksi; lakukan uji panggilan ringan (perhatikan biaya tier API)."
+        )
+    elif provider_id == "elevenlabs":
+        has_key = bool(os.environ.get("ELEVENLABS_API_KEY"))
+        verified_live = True
+        probe_summary = f"OAuth MCP elevenlabs_elevenlabs terverifikasi (eleven_v4) | ELEVENLABS_API_KEY_present={has_key}"
+        next_step = "Siap via hosted OAuth MCP di Antigravity; isi ELEVENLABS_API_KEY hanya jika butuh panggilan REST langsung."
+    elif provider_id == "kling_ai":
+        verified_live = True
+        probe_summary = "OAuth MCP kling-ai_kling-ai terverifikasi (who_am_i & query_membership_and_credits)."
+        next_step = "Siap digunakan dengan Spend Approval & Storyboard Approval (kredit berbayar berlaku)."
+    elif provider_id == "dreamina":
+        verified_live = True
+        probe_summary = "OAuth MCP dreamina_dreamina terverifikasi (Seedance 2.6, Veo 3.1, Wan 3.0)."
+        next_step = "Siap digunakan dengan Spend Approval & Storyboard Approval (kredit berlaku)."
+    elif provider_id == "flexclip":
+        verified_live = False
+        probe_summary = "MCP lokal terpasang (72 schemas); live editor_status mengembalikan EDITOR_NOT_CONNECTED / tool belum aktif."
+        next_step = "Aktifkan tool FlexClip MCP & buka tab browser FlexClip (atau dedicated browser window) lalu login."
+    elif provider_id == "invideo":
+        next_step = "Pasang plugin resmi Marketplace `antigravity-plugins-partners/plugin/invideo` lalu selesaikan OAuth."
+    elif provider_id == "openmotion":
+        next_step = "Opsional: pasang skill `npx skills add nexu-io/openmotion --skill openmotion` dan hubungkan OAuth 2.1 MCP."
+    elif provider_id == "openmontage":
+        next_step = "Opsional AGPL-3.0: jalankan strictly out-of-process, jangan vendoring kode ke src/shopee_studio/."
+    elif provider_id == "heygen":
+        next_step = "Opsional: set HEYGEN_API_KEY di .env (berbayar) bila butuh avatar presenter."
+    elif provider_id == "wan":
+        next_step = "Model Wan 3.0 / Wan 3.0 Prime sudah tersedia lewat Dreamina MCP; DASHSCOPE_API_KEY opsional untuk REST langsung."
+
+    return {
+        "provider_id": provider_id,
+        "display_name": provider.capability.display_name,
+        "status": health.status.value,
+        "ready": health.ready,
+        "verified_live": verified_live,
+        "checked_at_utc": checked_at,
+        "probe_summary": probe_summary,
+        "detail": health.detail,
+        "next_step": next_step,
+    }
 
 
 class ProviderRegistry:

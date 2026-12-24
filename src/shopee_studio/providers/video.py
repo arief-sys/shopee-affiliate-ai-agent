@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import shutil
+import subprocess
 
 from shopee_studio.models.common import IntegrationStatus
 from shopee_studio.providers.base import ProviderCapability, ProviderHealth, VideoEngineProvider
@@ -55,11 +56,33 @@ class HyperFramesEngine(VideoEngineProvider):
         )
 
     def check_health(self) -> ProviderHealth:
+        binary = shutil.which("hyperframes") or shutil.which("hyperframes.cmd")
+        if not binary:
+            return ProviderHealth(
+                provider_id=self.capability.provider_id,
+                status=IntegrationStatus.AVAILABLE_NOT_INSTALLED,
+                ready=False,
+                detail="HyperFrames CLI not found on PATH (install via `npm install -g hyperframes`).",
+            )
+        cmd_bin = shutil.which("hyperframes.cmd") or binary
+        version = "detected"
+        try:
+            proc = subprocess.run(
+                [cmd_bin, "--version"],
+                capture_output=True,
+                text=True,
+                check=False,
+                timeout=10,
+            )
+            if proc.returncode == 0 and (proc.stdout or "").strip():
+                version = proc.stdout.strip().splitlines()[0]
+        except Exception:  # noqa: BLE001
+            version = "detected"
         return ProviderHealth(
             provider_id=self.capability.provider_id,
-            status=IntegrationStatus.AVAILABLE_NOT_INSTALLED,
-            ready=False,
-            detail="Planned for Phase 5 (Apache-2.0; Node>=22.19 & FFmpeg prerequisites satisfied).",
+            status=IntegrationStatus.INSTALLED_AND_VERIFIED,
+            ready=True,
+            detail=f"Verified HyperFrames CLI {version} ({binary}).",
         )
 
 

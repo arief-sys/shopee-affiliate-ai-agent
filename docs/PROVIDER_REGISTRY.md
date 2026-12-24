@@ -15,7 +15,7 @@ Programmatic source of truth: [`config/providers.json`](../config/providers.json
 | Provider ID | Adapter Class | License | Role | Isolation | Status |
 |---|---|---|---|---|---|
 | `ffmpeg` | `FFmpegEngine` | GPLv3 binary | Primary cut/mux/audio/QA/export engine | Subprocess | **Installed and verified** (`9.1`) |
-| `hyperframes` | `HyperFramesEngine` | Apache-2.0 | Primary HTML/CSS motion & dynamic captions | Node CLI | Available but not installed |
+| `hyperframes` | `HyperFramesEngine` | Apache-2.0 | Primary HTML/CSS motion & dynamic captions | Node CLI (`0.10.69`) | **Installed and verified** |
 | `openmotion` | `OpenMotionEngine` | Apache-2.0 | Optional editable motion studio & templates | MCP / CLI | Available but not installed |
 | `openmontage` | `OpenMontageEngine` | **AGPL-3.0** | Optional end-to-end pipeline adapter | **Out-of-process subprocess** | Available but not installed |
 

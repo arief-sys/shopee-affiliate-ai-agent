@@ -18,6 +18,7 @@ from shopee_studio.providers.media import (
     MediaProviderOrchestrator,
     ProviderRegistry,
     WanProvider,
+    verify_provider_live,
 )
 from shopee_studio.providers.video import FFmpegEngine, HyperFramesEngine, OpenMontageEngine, OpenMotionEngine
 from shopee_studio.providers.voice import (
@@ -53,4 +54,5 @@ __all__ = [
     "VoiceProvider",
     "VoiceStudioProvider",
     "WanProvider",
+    "verify_provider_live",
 ]

@@ -46,6 +46,13 @@ projects/*/state/
 *.aac
 *.m4a
 
+# Third-party heavy demo/site assets (keep SKILL.md, scripts & LICENSE tracked)
+third_party/ffmpeg-skill/demos/
+third_party/ffmpeg-skill/site/
+third_party/ffmpeg-skill/docs/
+third_party/ffmpeg-skill/benchmarks/
+third_party/motion-skills/media/
+
 # OS & editor
 .DS_Store
 Thumbs.db
