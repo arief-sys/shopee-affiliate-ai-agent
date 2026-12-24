@@ -4,6 +4,13 @@ from shopee_studio.agents.marketing_research import MarketingResearchAgent, Mark
 from shopee_studio.agents.product_intelligence import ProductIntelligenceAgent
 from shopee_studio.agents.registry import AGENT_CONTRACTS, AgentRegistry
 from shopee_studio.agents.scriptwriter import ScriptwriterAgent, ScriptwriterInput
+from shopee_studio.agents.voice_production import (
+    VoiceProductionAgent,
+    VoiceProductionInput,
+    VoiceProductionOutput,
+    get_voice_profile,
+    load_voice_profiles,
+)
 
 __all__ = [
     "AGENT_CONTRACTS",
@@ -17,4 +24,9 @@ __all__ = [
     "ProductIntelligenceAgent",
     "ScriptwriterAgent",
     "ScriptwriterInput",
+    "VoiceProductionAgent",
+    "VoiceProductionInput",
+    "VoiceProductionOutput",
+    "get_voice_profile",
+    "load_voice_profiles",
 ]

@@ -17,7 +17,12 @@ from shopee_studio.providers.media import (
     WanProvider,
 )
 from shopee_studio.providers.video import FFmpegEngine, HyperFramesEngine, OpenMontageEngine, OpenMotionEngine
-from shopee_studio.providers.voice import ElevenLabsProvider, GeminiTTSProvider, VoiceStudioProvider
+from shopee_studio.providers.voice import (
+    ElevenLabsProvider,
+    GeminiTTSProvider,
+    OfflineDraftTTSProvider,
+    VoiceStudioProvider,
+)
 
 __all__ = [
     "BaseProvider",
@@ -32,6 +37,7 @@ __all__ = [
     "InVideoProvider",
     "KlingAIProvider",
     "MediaGenerationProvider",
+    "OfflineDraftTTSProvider",
     "OpenMontageEngine",
     "OpenMotionEngine",
     "ProviderCapability",

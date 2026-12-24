@@ -9,12 +9,21 @@ from pathlib import Path
 from typing import List, Optional
 
 from shopee_studio.agents.registry import AgentRegistry
+from shopee_studio.agents.voice_production import load_voice_profiles
+from shopee_studio.audio.processor import analyze_audio_quality
 from shopee_studio.audit.inspector import inspect_environment
 from shopee_studio.graph.builder import build_knowledge_graph
 from shopee_studio.models.common import ApprovalStatus
 from shopee_studio.models.product import ProductInput
 from shopee_studio.models.workflow import WorkflowStage
 from shopee_studio.pipeline.phase2 import Phase2Pipeline
+from shopee_studio.pipeline.phase3 import Phase3Pipeline
+from shopee_studio.providers.voice import (
+    ElevenLabsProvider,
+    GeminiTTSProvider,
+    OfflineDraftTTSProvider,
+    VoiceStudioProvider,
+)
 from shopee_studio.routing.router import ModelRouter
 from shopee_studio.skills.marketing import MarketingSkillsLoader
 from shopee_studio.workflow.engine import ProductionWorkflowEngine
@@ -101,6 +110,46 @@ def _cmd_approve(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_voices(_args: argparse.Namespace) -> int:
+    profiles = load_voice_profiles()
+    providers = [
+        GeminiTTSProvider(),
+        ElevenLabsProvider(),
+        VoiceStudioProvider(),
+        OfflineDraftTTSProvider(),
+    ]
+    payload = {
+        "profiles": {pid: p.model_dump(mode="json") for pid, p in profiles.items()},
+        "providers": {p.capability.provider_id: p.check_health().model_dump(mode="json") for p in providers},
+    }
+    print(json.dumps(payload, indent=2))
+    return 0
+
+
+def _cmd_check_audio(args: argparse.Namespace) -> int:
+    report = analyze_audio_quality(
+        Path(args.wav_path),
+        clip_threshold_dbfs=args.clip_threshold,
+        max_silence_sec=args.max_silence,
+    )
+    print(report.model_dump_json(indent=2))
+    return 0
+
+
+def _cmd_run_phase3(args: argparse.Namespace) -> int:
+    projects_root = Path(args.projects_root) if args.projects_root else None
+    pipeline = Phase3Pipeline(projects_root=projects_root)
+    result = pipeline.run(
+        args.slug,
+        profile_id=args.profile,
+        provider_mode=args.mode,
+        allow_non_commercial=args.allow_non_commercial,
+        force=args.force,
+    )
+    print(result.model_dump_json(indent=2))
+    return 0
+
+
 def _cmd_status(args: argparse.Namespace) -> int:
     engine = ProductionWorkflowEngine()
     state = engine.load_state(args.slug)
@@ -164,6 +213,28 @@ def build_parser() -> argparse.ArgumentParser:
     p_app.add_argument("--comment", default="")
     p_app.add_argument("--projects-root", default=None, help="Override projects root directory")
     p_app.set_defaults(func=_cmd_approve)
+
+    p_voices = sub.add_parser("voices", help="List voice profiles and live VoiceProvider health")
+    p_voices.set_defaults(func=_cmd_voices)
+
+    p_check = sub.add_parser("check-audio", help="Run FFmpeg/FFprobe QA checks on a WAV file")
+    p_check.add_argument("wav_path", help="Path to WAV file")
+    p_check.add_argument("--clip-threshold", type=float, default=-0.5)
+    p_check.add_argument("--max-silence", type=float, default=1.5)
+    p_check.set_defaults(func=_cmd_check_audio)
+
+    p_p3 = sub.add_parser("run-phase3", help="Run Phase 3 voice production after SCRIPT_APPROVAL")
+    p_p3.add_argument("slug", help="Project slug")
+    p_p3.add_argument("--profile", default="id_warm_narrator", help="Voice profile ID from config/voices.json")
+    p_p3.add_argument(
+        "--mode",
+        default="auto",
+        choices=["auto", "gemini", "elevenlabs", "voicestudio", "offline_draft"],
+    )
+    p_p3.add_argument("--allow-non-commercial", action="store_true")
+    p_p3.add_argument("--force", action="store_true")
+    p_p3.add_argument("--projects-root", default=None)
+    p_p3.set_defaults(func=_cmd_run_phase3)
 
     p_status = sub.add_parser("status", help="Show workflow status for an existing project")
     p_status.add_argument("slug", help="Project slug")

@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
+from pathlib import Path
 from typing import List, Optional
 
 from pydantic import BaseModel, Field
 
+from shopee_studio.models.audio import VoiceProfile
 from shopee_studio.models.common import IntegrationStatus
 
 
@@ -41,11 +43,28 @@ class BaseProvider(ABC):
 
 
 class VoiceProvider(BaseProvider, ABC):
-    """VoiceProvider abstraction: GeminiTTSProvider, ElevenLabsProvider, VoiceStudioProvider."""
+    """VoiceProvider abstraction: GeminiTTS, ElevenLabs, VoiceStudio, OfflineDraft."""
 
     def synthesize(self, text: str, output_wav: str, language: str = "id") -> str:
+        profile = VoiceProfile(
+            profile_id=f"default_{language}",
+            provider=self.capability.provider_id,
+            voice_name="Kore" if self.capability.provider_id == "gemini_tts" else "default",
+            language=language,
+        )
+        return str(self.synthesize_to_wav(text, Path(output_wav), profile))
+
+    def synthesize_to_wav(
+        self,
+        text: str,
+        output_wav: Path,
+        voice_profile: VoiceProfile,
+        *,
+        allow_non_commercial: bool = False,
+        target_duration_sec: float = 2.0,
+    ) -> Path:
         raise NotImplementedError(
-            f"{self.capability.provider_id} live synthesis is scheduled for Phase 3."
+            f"{self.capability.provider_id} synthesis is not configured."
         )
 
 

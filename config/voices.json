@@ -1,0 +1,73 @@
+{
+  "version": "1.0.0",
+  "verified_date": "2026-12-24",
+  "default_sample_rate_hz": 24000,
+  "default_channels": 1,
+  "default_target_lufs": -16.0,
+  "profiles": {
+    "id_warm_narrator": {
+      "profile_id": "id_warm_narrator",
+      "provider": "gemini_tts",
+      "voice_name": "Kore",
+      "language": "id",
+      "style_instructions": "warm, natural, trustworthy Indonesian product review",
+      "speaking_rate": 1.0
+    },
+    "id_energetic_reviewer": {
+      "profile_id": "id_energetic_reviewer",
+      "provider": "gemini_tts",
+      "voice_name": "Puck",
+      "language": "id",
+      "style_instructions": "upbeat, friendly, engaging Indonesian short-form affiliate host",
+      "speaking_rate": 1.05
+    },
+    "en_clean_presenter": {
+      "profile_id": "en_clean_presenter",
+      "provider": "gemini_tts",
+      "voice_name": "Kore",
+      "language": "en",
+      "style_instructions": "clear, conversational, authentic English product demo",
+      "speaking_rate": 1.0
+    },
+    "id_elevenlabs_studio": {
+      "profile_id": "id_elevenlabs_studio",
+      "provider": "elevenlabs",
+      "voice_name": "default_id_voice",
+      "language": "id",
+      "style_instructions": "expressive commercial Indonesian narration",
+      "speaking_rate": 1.0
+    },
+    "id_voicestudio_local": {
+      "profile_id": "id_voicestudio_local",
+      "provider": "voicestudio",
+      "voice_name": "local_default",
+      "language": "id",
+      "style_instructions": "offline local voiceover (audit weight license before commercial use)",
+      "speaking_rate": 1.0
+    },
+    "offline_draft_id": {
+      "profile_id": "offline_draft_id",
+      "provider": "offline_draft",
+      "voice_name": "local_draft",
+      "language": "id",
+      "style_instructions": "non-production offline draft timing placeholder",
+      "speaking_rate": 1.0
+    }
+  },
+  "pronunciation_glossary": {
+    "id": {
+      "Shopee": "Sopi",
+      "ml": "mililiter",
+      "cm": "sentimeter",
+      "USB-C": "yu es bi si",
+      "304": "tiga nol empat",
+      "CTA": "si ti ey",
+      "TWS": "ti we es"
+    },
+    "en": {
+      "ml": "milliliters",
+      "cm": "centimeters",
+      "USB-C": "U S B C"
+    }
+  }
+}

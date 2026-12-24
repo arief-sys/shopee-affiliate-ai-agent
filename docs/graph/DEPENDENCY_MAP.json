@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-24T14:47:32.307822+00:00",
+  "generated_at": "2026-12-24T14:56:51.263241+00:00",
   "generator": "shopee_studio.graph.builder (local AST companion to Graphify)",
   "summary": {
-    "python_modules": 37,
-    "extracted_import_edges": 89,
+    "python_modules": 41,
+    "extracted_import_edges": 112,
     "agents": 12,
     "providers": 14,
     "workflow_stages": 16,
@@ -24,6 +24,9 @@
       "shopee_studio.agents.product_intelligence",
       "shopee_studio.agents.registry",
       "shopee_studio.agents.scriptwriter",
+      "shopee_studio.agents.voice_production",
+      "shopee_studio.audio",
+      "shopee_studio.audio.processor",
       "shopee_studio.audit",
       "shopee_studio.audit.inspector",
       "shopee_studio.cli",
@@ -41,6 +44,7 @@
       "shopee_studio.models.workflow",
       "shopee_studio.pipeline",
       "shopee_studio.pipeline.phase2",
+      "shopee_studio.pipeline.phase3",
       "shopee_studio.providers",
       "shopee_studio.providers.base",
       "shopee_studio.providers.media",
@@ -370,6 +374,12 @@
         "provenance": "EXTRACTED"
       },
       {
+        "source": "shopee_studio.agents",
+        "target": "shopee_studio.agents.voice_production",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
         "source": "shopee_studio.agents.base",
         "target": "shopee_studio.models.workflow",
         "relation": "imports",
@@ -496,6 +506,54 @@
         "provenance": "EXTRACTED"
       },
       {
+        "source": "shopee_studio.agents.voice_production",
+        "target": "shopee_studio.agents.base",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.agents.voice_production",
+        "target": "shopee_studio.agents.registry",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.agents.voice_production",
+        "target": "shopee_studio.audio.processor",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.agents.voice_production",
+        "target": "shopee_studio.models.audio",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.agents.voice_production",
+        "target": "shopee_studio.models.script",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.agents.voice_production",
+        "target": "shopee_studio.providers.voice",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.audio",
+        "target": "shopee_studio.audio.processor",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.audio.processor",
+        "target": "shopee_studio.models.audio",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
         "source": "shopee_studio.audit",
         "target": "shopee_studio.audit.inspector",
         "relation": "imports",
@@ -510,6 +568,18 @@
       {
         "source": "shopee_studio.cli",
         "target": "shopee_studio.agents.registry",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.cli",
+        "target": "shopee_studio.agents.voice_production",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.cli",
+        "target": "shopee_studio.audio.processor",
         "relation": "imports",
         "provenance": "EXTRACTED"
       },
@@ -546,6 +616,18 @@
       {
         "source": "shopee_studio.cli",
         "target": "shopee_studio.pipeline.phase2",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.cli",
+        "target": "shopee_studio.pipeline.phase3",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.cli",
+        "target": "shopee_studio.providers.voice",
         "relation": "imports",
         "provenance": "EXTRACTED"
       },
@@ -682,6 +764,12 @@
         "provenance": "EXTRACTED"
       },
       {
+        "source": "shopee_studio.pipeline",
+        "target": "shopee_studio.pipeline.phase3",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
         "source": "shopee_studio.pipeline.phase2",
         "target": "shopee_studio.agents.creative_director",
         "relation": "imports",
@@ -748,6 +836,42 @@
         "provenance": "EXTRACTED"
       },
       {
+        "source": "shopee_studio.pipeline.phase3",
+        "target": "shopee_studio.agents.voice_production",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.pipeline.phase3",
+        "target": "shopee_studio.models.audio",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.pipeline.phase3",
+        "target": "shopee_studio.models.common",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.pipeline.phase3",
+        "target": "shopee_studio.models.script",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.pipeline.phase3",
+        "target": "shopee_studio.models.workflow",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.pipeline.phase3",
+        "target": "shopee_studio.workflow.engine",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
         "source": "shopee_studio.providers",
         "target": "shopee_studio.providers.base",
         "relation": "imports",
@@ -768,6 +892,12 @@
       {
         "source": "shopee_studio.providers",
         "target": "shopee_studio.providers.voice",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.providers.base",
+        "target": "shopee_studio.models.audio",
         "relation": "imports",
         "provenance": "EXTRACTED"
       },
@@ -815,6 +945,12 @@
       },
       {
         "source": "shopee_studio.providers.voice",
+        "target": "shopee_studio.models.audio",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.providers.voice",
         "target": "shopee_studio.models.common",
         "relation": "imports",
         "provenance": "EXTRACTED"
@@ -822,6 +958,12 @@
       {
         "source": "shopee_studio.providers.voice",
         "target": "shopee_studio.providers.base",
+        "relation": "imports",
+        "provenance": "EXTRACTED"
+      },
+      {
+        "source": "shopee_studio.providers.voice",
+        "target": "shopee_studio.routing.router",
         "relation": "imports",
         "provenance": "EXTRACTED"
       },
