@@ -134,7 +134,7 @@ class TestWebStudioServer(unittest.TestCase):
                 "/api/projects/web-demo/plan-broll",
                 json={
                     "prompt": "Misty outdoor B-roll",
-                    "preferred_provider": "invideo",
+                    "preferred_provider": "heygen",
                     "spend_approved": True,
                 },
             )

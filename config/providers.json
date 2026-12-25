@@ -123,12 +123,12 @@
       "adapter": "InVideoProvider",
       "license": "Proprietary SaaS",
       "auth_type": "oauth_mcp",
-      "mcp_server": "invideo",
+      "mcp_server": "invideo_invideo",
       "isolated_out_of_process": false,
       "commercial_safe": true,
       "requires_spend_approval": true,
-      "status": "Available but not installed",
-      "role": "Optional script-to-timeline cloud editor"
+      "status": "Installed and verified",
+      "role": "Optional script-to-timeline AI editor (OAuth MCP verified; free plan, 0.0 generation credits)"
     },
     "heygen": {
       "name": "HeyGen",

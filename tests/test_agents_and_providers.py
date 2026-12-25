@@ -34,7 +34,7 @@ class TestAgentsAndProviders(unittest.TestCase):
 
     def test_verified_mcp_providers_status(self):
         registry = ProviderRegistry()
-        for provider_id in ("dreamina", "kling_ai", "elevenlabs"):
+        for provider_id in ("dreamina", "kling_ai", "elevenlabs", "invideo"):
             health = registry.get(provider_id).check_health()
             self.assertEqual(
                 health.status,
@@ -43,10 +43,11 @@ class TestAgentsAndProviders(unittest.TestCase):
             )
         self.assertTrue(registry.get("dreamina").check_health().ready)
         self.assertTrue(registry.get("kling_ai").check_health().ready)
+        self.assertTrue(registry.get("invideo").check_health().ready)
 
     def test_unverified_providers_do_not_claim_ready(self):
         registry = ProviderRegistry()
-        for provider_id in ("flexclip", "voicestudio", "invideo", "heygen", "wan"):
+        for provider_id in ("flexclip", "voicestudio", "heygen", "wan"):
             health = registry.get(provider_id).check_health()
             self.assertFalse(health.ready, f"{provider_id} must not claim ready without live verification")
 

@@ -49,7 +49,7 @@ The requested command `npx -y @flexclip/mcp@latest install` was **NOT re-execute
 | Provider / Project | Endpoint / Transport | Auth | Classification | Role |
 |---|---|---|---|---|
 | `nexu-io/openmotion` | Streamable HTTP MCP | OAuth 2.1 | Available but not installed | Editable motion graphics & template workflows (Phase 5) |
-| `InVideo` | Official Remote MCP (`https://mcp.invideo.io/mcp`) / Marketplace plugin `antigravity-plugins-partners/plugin/invideo` | OAuth + paid plan | Available but not installed | Optional timeline video editing & script-to-video (Phase 6) |
+| `invideo` | Official Remote MCP (`https://mcp.invideo.io/mcp`) / plugin `antigravity-plugins-partners/plugin/invideo` | OAuth aktif | **Installed and verified** | Probe `current_user` sukses (plan `free`, `credits_remaining: 0.0`, `generation_included: false`; timeline editing tersedia) |
 | `HeyGen` | REST API v3 + Remote MCP servers (third-party bridges) | API key / OAuth + paid credits | Available but not installed | Optional avatar / presenter videos (Phase 6) |
 | `debpalash/VoiceStudio` | Local HTTP / WebSocket / CLI / MCP | Local (AGPL-3.0) | Available but not installed | Optional offline TTS/ASR, isolated out-of-process (Phase 3) |
 | `Dreamina` (ByteDance / CapCut) | Official remote MCP (`https://www.dreamina.com/mcp`) | OAuth 2.1 + credits | **Installed and verified** | Optional T2V/I2V B-roll (`Seedance 2.6`, `Veo 3.1`, `Wan 3.0`) |

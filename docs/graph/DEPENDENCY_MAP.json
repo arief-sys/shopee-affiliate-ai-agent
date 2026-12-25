@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T23:32:06.339417+00:00",
+  "generated_at": "2026-12-25T02:15:19.925631+00:00",
   "generator": "shopee_studio.graph.builder (local AST companion to Graphify)",
   "summary": {
     "python_modules": 65,
@@ -302,8 +302,8 @@
         "type": "provider_media_generation",
         "license": "Proprietary SaaS",
         "isolated_out_of_process": false,
-        "mcp_server": "invideo",
-        "status": "Available but not installed",
+        "mcp_server": "invideo_invideo",
+        "status": "Installed and verified",
         "provenance": "EXTRACTED"
       },
       {

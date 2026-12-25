@@ -38,6 +38,7 @@ _MCP_TOOL_HINTS: Dict[str, Dict[str, str]] = {
     "dreamina": {"image": "generate_image", "video": "generate_video"},
     "kling_ai": {"image": "text_to_image", "video": "text_to_video"},
     "flexclip": {"image": "generate_image", "video": "generate_video"},
+    "invideo": {"image": "generate", "video": "generate"},
 }
 _DEFAULT_MODEL_IDS: Dict[str, Dict[str, str]] = {
     "dreamina": {"image": "seedream_default", "video": "seedance_2.6"},
@@ -177,11 +178,11 @@ class InVideoProvider(_DeclarativeMediaProvider):
     def __init__(self) -> None:
         super().__init__(
             "invideo",
-            "InVideo MCP",
+            "invideo MCP",
             "Proprietary SaaS",
-            IntegrationStatus.AVAILABLE_NOT_INSTALLED,
-            "Optional remote MCP (https://mcp.invideo.io/mcp) requiring OAuth & paid plan.",
-            mcp_server="invideo",
+            IntegrationStatus.INSTALLED_AND_VERIFIED,
+            "Verified OAuth MCP (invideo_invideo); free plan (timeline edits available, 0.0 generation credits).",
+            mcp_server="invideo_invideo",
         )
 
 
@@ -443,7 +444,9 @@ def verify_provider_live(
         probe_summary = "MCP lokal terpasang (72 schemas); live editor_status mengembalikan EDITOR_NOT_CONNECTED / tool belum aktif."
         next_step = "Aktifkan tool FlexClip MCP & buka tab browser FlexClip (atau dedicated browser window) lalu login."
     elif provider_id == "invideo":
-        next_step = "Pasang plugin resmi Marketplace `antigravity-plugins-partners/plugin/invideo` lalu selesaikan OAuth."
+        verified_live = True
+        probe_summary = "OAuth MCP invideo_invideo terverifikasi (current_user OK; plan=free, credits_remaining=0.0, generation_included=false)."
+        next_step = "Siap untuk timeline editing gratis via invideo MCP; generasi AI membutuhkan upgrade/kredit berbayar."
     elif provider_id == "openmotion":
         next_step = "Opsional: pasang skill `npx skills add nexu-io/openmotion --skill openmotion` dan hubungkan OAuth 2.1 MCP."
     elif provider_id == "openmontage":

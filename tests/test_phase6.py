@@ -22,7 +22,7 @@ class TestPhase6MediaOrchestration(unittest.TestCase):
     def test_registry_live_status_alignment(self) -> None:
         registry = ProviderRegistry()
 
-        for pid in ("dreamina", "kling_ai", "elevenlabs"):
+        for pid in ("dreamina", "kling_ai", "elevenlabs", "invideo"):
             health = registry.get(pid).check_health()
             self.assertEqual(health.status, IntegrationStatus.INSTALLED_AND_VERIFIED, pid)
 
@@ -32,7 +32,7 @@ class TestPhase6MediaOrchestration(unittest.TestCase):
         )
         self.assertFalse(registry.get("flexclip").check_health().ready)
 
-        for pid in ("invideo", "heygen", "wan"):
+        for pid in ("heygen", "wan"):
             health = registry.get(pid).check_health()
             self.assertEqual(health.status, IntegrationStatus.AVAILABLE_NOT_INSTALLED, pid)
             self.assertFalse(health.ready, pid)
@@ -73,7 +73,7 @@ class TestPhase6MediaOrchestration(unittest.TestCase):
             project_slug="demo-fallback",
             prompt="Atmospheric misty pine trail background B-roll",
             modality="video",
-            preferred_provider="invideo",
+            preferred_provider="heygen",
             spend_approved=True,
             depicts_product=False,
         )
@@ -82,8 +82,8 @@ class TestPhase6MediaOrchestration(unittest.TestCase):
             rec = orch.plan_generation(req, output_dir=out_dir)
             self.assertEqual(rec.status, "planned_mcp")
             self.assertEqual(rec.provider_id, "dreamina")
-            self.assertEqual(rec.fallback_chain_tried, ["invideo", "dreamina"])
-            self.assertIn("invideo", rec.fallback_reason or "")
+            self.assertEqual(rec.fallback_chain_tried, ["heygen", "dreamina"])
+            self.assertIn("heygen", rec.fallback_reason or "")
             self.assertEqual(rec.media_origin, MediaOrigin.SYNTHETIC_AI_MEDIA)
             self.assertTrue(rec.synthetic_disclosure)
             self.assertEqual(rec.mcp_server, "dreamina_dreamina")
@@ -116,7 +116,7 @@ class TestPhase6MediaOrchestration(unittest.TestCase):
                         "--prompt",
                         "Soft mist background B-roll",
                         "--provider",
-                        "invideo",
+                        "heygen",
                         "--spend-approved",
                         "--projects-root",
                         tmp,

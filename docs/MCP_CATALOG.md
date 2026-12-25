@@ -11,5 +11,5 @@
 | `dreamina_dreamina` | **Installed and verified** | 18 | Remote plugin MCP (`https://www.dreamina.com/mcp`) | OAuth 2.1 terverifikasi (`list_models`: Seedance 2.6, Veo 3.1, Wan 3.0) | `visual_production` |
 | `graphify_graphify` | **Installed and verified** | Cloud MCP | Remote plugin MCP | OAuth (`arief-s-workspace-d4dc0a`, indexed) | Architecture / dependency intelligence |
 | `openmotion` *(planned)* | Available but not installed | TBD | Streamable HTTP MCP | OAuth 2.1 | `video_editor` (Phase 5) |
-| `invideo` *(planned)* | Available but not installed | TBD | Remote MCP (`https://mcp.invideo.io/mcp`) | OAuth + paid plan | `video_editor` / `visual_production` (Phase 6) |
+| `invideo_invideo` | **Installed and verified** | Plugin MCP | Remote plugin MCP (`https://mcp.invideo.io/mcp`) | OAuth aktif (`current_user` OK; plan `free`, `0.0` generation credits) | `video_editor` / `visual_production` |
 | `voicestudio` *(planned)* | Available but not installed | TBD | Local HTTP/WS/CLI/MCP | Local (AGPL-3.0 isolated) | `voice_production` (Phase 3) |

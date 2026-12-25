@@ -26,7 +26,7 @@ Programmatic source of truth: [`config/providers.json`](../config/providers.json
 | `gemini_omni` | `GeminiOmniProvider` | Proprietary API | `GEMINI_API_KEY` | Optional B-roll / I2V / transitions (`gemini-omni-1.2-flash`) | Requires paid API access |
 | `kling_ai` | `KlingAIProvider` | Proprietary SaaS | Native OAuth MCP | Optional B-roll / motion control (credits required) | **Installed and verified** |
 | `flexclip` | `FlexClipProvider` | Proprietary SaaS | Local MCP + browser login | Optional editable cloud video project (`editor_status` → `EDITOR_NOT_CONNECTED`) | Installed but not verified |
-| `invideo` | `InVideoProvider` | Proprietary SaaS | Remote MCP OAuth | Optional script-to-timeline editor | Available but not installed |
+| `invideo` | `InVideoProvider` | Proprietary SaaS | Remote MCP OAuth (`invideo_invideo`) | Optional script-to-timeline editor (free plan, `0.0` generation credits) | **Installed and verified** |
 | `heygen` | `HeyGenProvider` | Proprietary SaaS | REST v3 / Remote MCP | Optional presenter/avatar clips | Available but not installed |
 | `wan` | `WanProvider` | Open weights / DashScope | `DASHSCOPE_API_KEY` | Optional T2V/I2V API adapter | Available but not installed |
 | `dreamina` | `DreaminaProvider` | Proprietary SaaS | Official OAuth MCP (`dreamina_dreamina`) | Optional B-roll & T2V/I2V (`Seedance 2.6`, `Veo 3.1`, `Wan 3.0`) | **Installed and verified** |

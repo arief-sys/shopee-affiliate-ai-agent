@@ -434,7 +434,8 @@ function renderContentTab() {
               <option value="">Otomatis (fallback chain)</option>
               <option value="dreamina">dreamina (verified MCP)</option>
               <option value="kling_ai">kling_ai (verified MCP)</option>
-              <option value="invideo">invideo (test fallback)</option>
+              <option value="invideo">invideo (verified MCP, free edits)</option>
+              <option value="heygen">heygen (test fallback)</option>
               <option value="gemini_omni">gemini_omni</option>
             </select>
           </label>
